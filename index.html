@@ -1694,6 +1694,10 @@
     .delay-2 { transition-delay: 0.16s; }
     .delay-3 { transition-delay: 0.24s; }
 
+    .m-carousel-bar {
+      display: none;
+    }
+
     /* Responsive */
     @media (max-width: 960px) {
       .hero-metrics { grid-template-columns: repeat(2, 1fr); }
@@ -1866,22 +1870,28 @@
         gap: 12px;
       }
 
-      /* Horizontal swipeable card decks on mobile instead of an endless vertical pile */
+      /* Full-width mobile slider with geometrically aligned arrows (zero cut-off cards) */
+      .m-carousel-shell {
+        position: relative;
+        width: 100%;
+      }
+
       .cards-3,
       .bento-6,
       .ladder {
         display: grid;
         grid-template-columns: none;
         grid-auto-flow: column;
-        grid-auto-columns: 84%;
+        grid-auto-columns: 100%;
         gap: 12px;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
-        margin-left: -16px;
-        margin-right: -16px;
-        padding: 4px 16px 8px;
+        margin-left: 0;
+        margin-right: 0;
+        padding: 0;
       }
 
       .cards-3::-webkit-scrollbar,
@@ -1894,6 +1904,85 @@
       .bento-6 > *,
       .ladder > * {
         scroll-snap-align: start;
+        scroll-snap-stop: always;
+        width: 100%;
+      }
+
+      .m-carousel-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 12px;
+        padding: 0 2px;
+      }
+
+      .m-carousel-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .m-carousel-count {
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        font-weight: 500;
+        color: var(--text-secondary);
+        min-width: 42px;
+      }
+
+      .m-carousel-dots {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .m-carousel-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.16);
+        transition: all 0.25s var(--ease-out);
+      }
+
+      .m-carousel-dot.active {
+        width: 18px;
+        background: #ffffff;
+      }
+
+      .m-carousel-arrows {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .m-arrow-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.06);
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, transform 0.15s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .m-arrow-btn:active {
+        transform: scale(0.92);
+      }
+
+      .m-arrow-btn.next {
+        background: #f4f5f8;
+        color: #050506;
+        border-color: #f4f5f8;
+      }
+
+      .m-arrow-btn:disabled {
+        opacity: 0.28;
+        cursor: default;
       }
 
       .step-list {
@@ -3735,6 +3824,91 @@
     movieDots.forEach((d, i) => d.addEventListener('click', () => selectBeatManually(i)));
     creoSteps.forEach((s, i) => s.addEventListener('click', () => selectBeatManually(i)));
     setMovieBeat(0);
+
+    // 8. Mobile full-width card sliders with geometrically aligned arrows
+    document.querySelectorAll('.cards-3, .bento-6, .ladder').forEach(track => {
+      const items = Array.from(track.children);
+      if (items.length < 2) return;
+
+      const shell = document.createElement('div');
+      shell.className = 'm-carousel-shell';
+      track.parentNode.insertBefore(shell, track);
+      shell.appendChild(track);
+
+      const bar = document.createElement('div');
+      bar.className = 'm-carousel-bar';
+
+      const meta = document.createElement('div');
+      meta.className = 'm-carousel-meta';
+
+      const count = document.createElement('span');
+      count.className = 'm-carousel-count';
+
+      const dotsWrap = document.createElement('div');
+      dotsWrap.className = 'm-carousel-dots';
+      const dots = items.map((_, i) => {
+        const d = document.createElement('span');
+        d.className = 'm-carousel-dot' + (i === 0 ? ' active' : '');
+        dotsWrap.appendChild(d);
+        return d;
+      });
+
+      meta.appendChild(count);
+      meta.appendChild(dotsWrap);
+
+      const arrows = document.createElement('div');
+      arrows.className = 'm-carousel-arrows';
+
+      const prevBtn = document.createElement('button');
+      prevBtn.type = 'button';
+      prevBtn.className = 'm-arrow-btn prev';
+      prevBtn.setAttribute('aria-label', 'Предыдущая карточка');
+      prevBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>';
+
+      const nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.className = 'm-arrow-btn next';
+      nextBtn.setAttribute('aria-label', 'Следующая карточка');
+      nextBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+
+      arrows.appendChild(prevBtn);
+      arrows.appendChild(nextBtn);
+
+      bar.appendChild(meta);
+      bar.appendChild(arrows);
+      shell.appendChild(bar);
+
+      let idx = 0;
+
+      function syncUI(newIdx) {
+        idx = Math.max(0, Math.min(items.length - 1, newIdx));
+        count.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(items.length).padStart(2, '0');
+        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+        prevBtn.disabled = idx === 0;
+        nextBtn.disabled = idx === items.length - 1;
+      }
+
+      function goTo(newIdx) {
+        const target = Math.max(0, Math.min(items.length - 1, newIdx));
+        const stepWidth = track.clientWidth + 12;
+        track.scrollTo({ left: target * stepWidth, behavior: 'smooth' });
+        syncUI(target);
+      }
+
+      prevBtn.addEventListener('click', () => goTo(idx - 1));
+      nextBtn.addEventListener('click', () => goTo(idx + 1));
+
+      let scrollTick = null;
+      track.addEventListener('scroll', () => {
+        clearTimeout(scrollTick);
+        scrollTick = setTimeout(() => {
+          const stepWidth = track.clientWidth + 12;
+          if (stepWidth > 0) syncUI(Math.round(track.scrollLeft / stepWidth));
+        }, 60);
+      }, { passive: true });
+
+      syncUI(0);
+    });
   </script>
 </body>
 </html>
