@@ -1,0 +1,3399 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Закупщик рекламы в MAX и Telegram — Полное руководство</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050506;
+      --bg-elevated: #0b0c0f;
+      --bg-card: rgba(16, 17, 21, 0.72);
+      --bg-card-solid: #101115;
+      --border: rgba(255, 255, 255, 0.085);
+      --border-hover: rgba(255, 255, 255, 0.2);
+      --text-primary: #f5f6f8;
+      --text-secondary: #9ca3af;
+      --text-muted: #646a76;
+      --accent: #d4d7df;
+      --accent-soft: #94a3b8;
+      --green: #34d399;
+      --green-dim: rgba(52, 211, 153, 0.11);
+      --red: #f87171;
+      --red-dim: rgba(248, 113, 113, 0.11);
+      --amber: #fbbf24;
+      --amber-dim: rgba(251, 191, 36, 0.11);
+      --blue: #93c5fd;
+      --blue-dim: rgba(147, 197, 253, 0.1);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background: transparent;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.62;
+      position: relative;
+    }
+
+    /* ============================================================
+       LIVING ANIMATED GREY-BLACK GRADIENT BACKGROUND
+       ============================================================ */
+    .bg-living {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: linear-gradient(125deg, #030304 0%, #171920 26%, #2c303a 50%, #090a0d 74%, #20232b 100%);
+      background-size: 320% 320%;
+      animation: gradientFlow 14s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% 15%; }
+      50% { background-position: 100% 85%; }
+      100% { background-position: 15% 100%; }
+    }
+
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(95px);
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform;
+    }
+
+    .bg-orb-1 {
+      width: 65vw;
+      height: 65vw;
+      max-width: 900px;
+      max-height: 900px;
+      top: -18%;
+      left: -12%;
+      background: radial-gradient(circle, rgba(210, 216, 228, 0.24) 0%, rgba(90, 96, 112, 0.14) 45%, transparent 72%);
+      animation: orbDrift1 16s ease-in-out infinite alternate;
+    }
+
+    .bg-orb-2 {
+      width: 60vw;
+      height: 60vw;
+      max-width: 820px;
+      max-height: 820px;
+      bottom: -20%;
+      right: -10%;
+      background: radial-gradient(circle, rgba(185, 192, 206, 0.22) 0%, rgba(70, 75, 88, 0.12) 48%, transparent 72%);
+      animation: orbDrift2 19s ease-in-out infinite alternate;
+    }
+
+    .bg-orb-3 {
+      width: 48vw;
+      height: 48vw;
+      max-width: 680px;
+      max-height: 680px;
+      top: 28%;
+      left: 28%;
+      background: radial-gradient(circle, rgba(235, 240, 248, 0.14) 0%, rgba(110, 116, 130, 0.08) 45%, transparent 70%);
+      animation: orbDrift3 13s ease-in-out infinite alternate;
+    }
+
+    @keyframes orbDrift1 {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(22vw, 14vh) scale(1.14); }
+      100% { transform: translate(10vw, 28vh) scale(0.95); }
+    }
+
+    @keyframes orbDrift2 {
+      0% { transform: translate(0, 0) scale(1.05); }
+      50% { transform: translate(-22vw, -16vh) scale(0.92); }
+      100% { transform: translate(-8vw, -26vh) scale(1.12); }
+    }
+
+    @keyframes orbDrift3 {
+      0% { transform: translate(-14vw, -8vh) scale(0.9); }
+      100% { transform: translate(16vw, 12vh) scale(1.18); }
+    }
+
+    header, main, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Reading progress bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, #525763, #d1d5db, #ffffff);
+      z-index: 1000;
+      transition: width 0.08s linear;
+    }
+
+    /* Floating glassmorphic navigation */
+    .nav-wrap {
+      position: sticky;
+      top: 16px;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      padding: 0 20px;
+      pointer-events: none;
+    }
+
+    .nav {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 8px;
+      background: rgba(11, 12, 15, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: 0 14px 44px rgba(0, 0, 0, 0.6);
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav::-webkit-scrollbar { display: none; }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px 6px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      text-decoration: none;
+      white-space: nowrap;
+      border-right: 1px solid var(--border);
+      margin-right: 4px;
+    }
+
+    .brand-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.8);
+      animation: pulseDot 2.8s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .nav a.nav-link {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .nav a.nav-link:hover,
+    .nav a.nav-link.active {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    /* Layout Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ============================================================
+       CENTERED CHAPTER HEADERS (ГЛАВЫ)
+       ============================================================ */
+    .chapter-banner {
+      padding: 96px 0 56px;
+      text-align: center;
+      position: relative;
+    }
+
+    .chapter-banner.first-chapter {
+      padding-top: 84px;
+      padding-bottom: 68px;
+    }
+
+    .chapter-divider {
+      height: 1px;
+      width: 100%;
+      margin-bottom: 72px;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.14) 50%, transparent 100%);
+    }
+
+    .chapter-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 15px 6px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.035);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+      backdrop-filter: blur(10px);
+    }
+
+    .chapter-badge span.pill {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .chapter-title {
+      font-size: clamp(2.2rem, 5.2vw, 4.1rem);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1.07;
+      max-width: 880px;
+      margin: 0 auto 20px;
+      background: linear-gradient(180deg, #ffffff 18%, #8f96a6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .chapter-sub {
+      font-size: clamp(0.98rem, 1.7vw, 1.14rem);
+      color: var(--text-secondary);
+      max-width: 650px;
+      margin: 0 auto 32px;
+      font-weight: 400;
+    }
+
+    .chapter-toc {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .toc-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      transition: all 0.22s ease;
+    }
+
+    .toc-chip span.num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .toc-chip:hover {
+      color: var(--text-primary);
+      border-color: var(--border-hover);
+      background: rgba(255, 255, 255, 0.07);
+      transform: translateY(-1px);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.25s var(--ease-out), background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: #f4f5f8;
+      color: #050506;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.12), 0 8px 30px rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-primary:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 36px rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.035);
+      color: var(--text-primary);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Quick stats strip */
+    .hero-metrics {
+      margin-top: 44px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .metric-cell {
+      background: rgba(11, 12, 15, 0.84);
+      padding: 20px;
+      text-align: left;
+    }
+
+    .metric-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .metric-val {
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .metric-note {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* ============================================================
+       SUBSECTIONS (ПОДПУНКТЫ)
+       ============================================================ */
+    section.subsec {
+      padding: 58px 0;
+      position: relative;
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 34px;
+      max-width: 780px;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #c4c9d4;
+    }
+
+    .section-tag::before {
+      content: "";
+      width: 18px;
+      height: 1px;
+      background: #8a91a0;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.7rem, 3vw, 2.45rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.16;
+      color: var(--text-primary);
+    }
+
+    .section-head p {
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      line-height: 1.66;
+    }
+
+    /* Spotlight Card */
+    .card {
+      position: relative;
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      overflow: hidden;
+      transition: border-color 0.3s ease, transform 0.35s var(--ease-out);
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        480px circle at var(--mouse-x) var(--mouse-y),
+        rgba(255, 255, 255, 0.06),
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .card:hover { border-color: var(--border-hover); }
+    .card:hover::before { opacity: 1; }
+
+    /* Grids */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .cards-3, .bento-6 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    /* Step List */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-item {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 16px;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.024);
+      border: 1px solid var(--border);
+      transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s var(--ease-out);
+    }
+
+    .step-item:hover {
+      background: rgba(255, 255, 255, 0.045);
+      border-color: rgba(255, 255, 255, 0.16);
+      transform: translateX(4px);
+    }
+
+    .step-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+    }
+
+    .step-title {
+      font-size: 15.5px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text-primary);
+    }
+
+    .step-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .note-banner {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 13.5px;
+      color: #d6dae2;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .note-banner.warn {
+      border-color: rgba(251, 191, 36, 0.28);
+      background: rgba(251, 191, 36, 0.06);
+      color: #fde68a;
+    }
+
+    .note-banner.danger {
+      border-color: rgba(248, 113, 113, 0.3);
+      background: rgba(248, 113, 113, 0.07);
+      color: #fecaca;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.035);
+      white-space: nowrap;
+    }
+
+    .badge.green { color: var(--green); border-color: rgba(52, 211, 153, 0.28); background: var(--green-dim); }
+    .badge.blue { color: var(--blue); border-color: rgba(147, 197, 253, 0.28); background: var(--blue-dim); }
+    .badge.amber { color: var(--amber); border-color: rgba(251, 191, 36, 0.28); background: var(--amber-dim); }
+    .badge.red { color: var(--red); border-color: rgba(248, 113, 113, 0.28); background: var(--red-dim); }
+    .badge.mono-bright { color: #ffffff; border-color: rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.08); }
+
+    /* Visual Mockup Frame */
+    .mockup-frame {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      background: linear-gradient(180deg, rgba(18, 20, 25, 0.85) 0%, rgba(10, 11, 14, 0.9) 100%);
+    }
+
+    .mockup-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .window-dots { display: flex; gap: 6px; }
+    .window-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .mockup-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .tg-post-mock {
+      background: rgba(24, 26, 33, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .tg-post-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .tg-channel {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .tg-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #525866, #252830);
+      border: 1px solid rgba(255,255,255,0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .tg-post-body {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
+    .tg-post-body strong { color: var(--text-primary); font-weight: 500; }
+
+    .tg-cta-link {
+      display: block;
+      text-align: center;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f4f5f8;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .tg-post-meta {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .flow-diagram {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      align-items: center;
+    }
+
+    .flow-node {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .flow-node .fn-k {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .flow-node .fn-v {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-top: 3px;
+    }
+
+    .flow-node.highlight {
+      border-color: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Payment Cards & Interactive */
+    .pay-card, .method-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .pay-head, .method-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pay-card h3, .method-card h3 {
+      font-size: 18.5px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-top: 12px;
+      margin-bottom: 8px;
+    }
+
+    .pay-card p, .method-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.62;
+    }
+
+    .formula-box, .mini-visual {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-primary);
+    }
+
+    .formula-box .muted {
+      color: var(--text-muted);
+      display: block;
+      font-size: 11px;
+      margin-bottom: 4px;
+    }
+
+    .interactive-row {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .field label span.val {
+      font-family: var(--font-mono);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 14px rgba(255, 255, 255, 0.55);
+      border: 2px solid #050506;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+
+    .calc-result {
+      margin-top: 20px;
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .calc-result .res-formula {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .calc-result .res-price {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .proof-mock {
+      background: rgba(10, 11, 14, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .proof-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 13px;
+    }
+
+    .proof-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .proof-row .k { color: var(--text-secondary); }
+    .proof-row .v { font-family: var(--font-mono); color: var(--text-primary); font-weight: 500; }
+
+    .method-idx {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .gender-bar {
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: rgba(255,255,255,0.08);
+      margin-top: 8px;
+    }
+
+    .gender-m { width: 50%; background: #e5e7eb; }
+    .gender-f { width: 50%; background: #525866; }
+
+    .savings-card {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .savings-big {
+      padding: 24px;
+      border-radius: 16px;
+      background: rgba(52, 211, 153, 0.06);
+      border: 1px solid rgba(52, 211, 153, 0.22);
+      text-align: center;
+    }
+
+    .savings-big .lbl {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+
+    .savings-big .num {
+      font-family: var(--font-mono);
+      font-size: clamp(1.8rem, 3.2vw, 2.55rem);
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.03em;
+    }
+
+    .savings-big .sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    /* Tools */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .tool-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tool-item {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .tool-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tool-name {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 19px;
+      font-weight: 600;
+    }
+
+    .tool-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .tool-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .tool-link:hover {
+      background: rgba(255, 255, 255, 0.16);
+      transform: translateY(-1px);
+    }
+
+    .analytics-mock {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      background: linear-gradient(180deg, rgba(18, 20, 25, 0.88) 0%, rgba(9, 10, 13, 0.92) 100%);
+    }
+
+    .stat-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .kpi-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+    }
+
+    .kpi-box .k { font-size: 11px; color: var(--text-muted); font-family: var(--font-mono); }
+    .kpi-box .v { font-size: 17px; font-weight: 600; margin-top: 4px; font-family: var(--font-mono); }
+    .kpi-box .d { font-size: 11px; margin-top: 2px; }
+
+    .chart-box {
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.44);
+      border: 1px solid var(--border);
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .chart-svg { width: 100%; height: 118px; overflow: visible; }
+
+    .chart-line {
+      stroke-dasharray: 600;
+      stroke-dashoffset: 600;
+      transition: stroke-dashoffset 1.6s var(--ease-out);
+    }
+
+    .reveal.visible .chart-line { stroke-dashoffset: 0; }
+
+    /* Sheets Table */
+    .sheet-card { padding: 0; overflow: hidden; }
+
+    .sheet-header {
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    .sheet-table-wrap { overflow-x: auto; }
+
+    table.sheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    table.sheet-table th {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.25);
+      white-space: nowrap;
+    }
+
+    table.sheet-table td {
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    table.sheet-table tbody tr:hover { background: rgba(255, 255, 255, 0.03); }
+    table.sheet-table td.strong { color: var(--text-primary); font-weight: 500; }
+    table.sheet-table td.mono { font-family: var(--font-mono); font-size: 12.5px; }
+
+    .sheet-footer {
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: rgba(0, 0, 0, 0.35);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* ============================================================
+       NEW COMPONENTS FOR CHAPTER 02 & CHAPTER 03
+       ============================================================ */
+    .ladder {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .ladder-step {
+      position: relative;
+      padding: 22px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .ladder-price {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .compare-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .compare-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .compare-list li .sym {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .sym.plus { background: var(--green-dim); color: var(--green); }
+    .sym.minus { background: var(--red-dim); color: var(--red); }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .topic-pill {
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .topic-pill:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* Delay chain diagram for managers */
+    .chain-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .chain-box {
+      padding: 8px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .chain-box.bad {
+      background: var(--red-dim);
+      border-color: rgba(248, 113, 113, 0.32);
+      color: #fecaca;
+    }
+
+    .chain-arrow {
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* Highlight CTA banner for best sheet */
+    .cta-banner {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+    }
+
+    /* ============================================================
+       MINI-CARTOON ANIMATIONS FOR AD POSTS (CHAPTER 04)
+       ============================================================ */
+    .mini-stage {
+      margin-top: 16px;
+      height: 158px;
+      border-radius: 14px;
+      background: #07080b;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 12px 14px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stage-label {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .stage-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--green);
+    }
+
+    .stage-live::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulseDot 1.6s infinite;
+    }
+
+    /* Animated cursor pointer */
+    .anim-cursor {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+      z-index: 5;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.8));
+    }
+
+    /* 1. AIDA Mini-Cartoon */
+    .aida-scene {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+    }
+
+    .aida-bar {
+      height: 12px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.07);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .aida-bar.head {
+      width: 72%;
+      background: rgba(255, 255, 255, 0.85);
+      animation: aidaHead 5.4s infinite;
+    }
+
+    .aida-bar.pain {
+      width: 92%;
+      height: 9px;
+      background: rgba(248, 113, 113, 0.45);
+      animation: aidaPain 5.4s infinite;
+    }
+
+    .aida-bullets {
+      display: flex;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .aida-chip {
+      flex: 1;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      text-align: center;
+      padding: 4px 0;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #d4d7df;
+    }
+
+    .aida-chip.b1 { animation: aidaB1 5.4s infinite; }
+    .aida-chip.b2 { animation: aidaB2 5.4s infinite; }
+    .aida-chip.b3 { animation: aidaB3 5.4s infinite; }
+
+    .aida-cta {
+      margin-top: 4px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-align: center;
+      color: #fff;
+      animation: aidaCta 5.4s infinite;
+    }
+
+    .aida-pdp {
+      position: absolute;
+      right: 12px;
+      bottom: 30px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--green);
+      background: rgba(52, 211, 153, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      padding: 2px 8px;
+      border-radius: 999px;
+      opacity: 0;
+      animation: pdpPop 5.4s infinite;
+    }
+
+    .aida-cursor {
+      animation: aidaCursor 5.4s infinite;
+    }
+
+    @keyframes aidaHead {
+      0%, 6% { opacity: 0; transform: translateX(-10px); }
+      14%, 90% { opacity: 1; transform: translateX(0); }
+      100% { opacity: 0; }
+    }
+    @keyframes aidaPain {
+      0%, 16% { opacity: 0; transform: scaleX(0.2); transform-origin: left; }
+      26%, 90% { opacity: 1; transform: scaleX(1); }
+      100% { opacity: 0; }
+    }
+    @keyframes aidaB1 {
+      0%, 28% { opacity: 0.15; transform: translateY(4px); }
+      36%, 90% { opacity: 1; transform: translateY(0); border-color: rgba(52,211,153,0.35); }
+      100% { opacity: 0.15; }
+    }
+    @keyframes aidaB2 {
+      0%, 38% { opacity: 0.15; transform: translateY(4px); }
+      46%, 90% { opacity: 1; transform: translateY(0); border-color: rgba(52,211,153,0.35); }
+      100% { opacity: 0.15; }
+    }
+    @keyframes aidaB3 {
+      0%, 48% { opacity: 0.15; transform: translateY(4px); }
+      56%, 90% { opacity: 1; transform: translateY(0); border-color: rgba(52,211,153,0.35); }
+      100% { opacity: 0.15; }
+    }
+    @keyframes aidaCta {
+      0%, 66% { background: rgba(255,255,255,0.08); transform: scale(1); }
+      72% { background: rgba(52,211,153,0.28); border-color: rgba(52,211,153,0.6); transform: scale(0.96); }
+      78%, 92% { background: rgba(52,211,153,0.18); border-color: rgba(52,211,153,0.45); transform: scale(1); }
+      100% { background: rgba(255,255,255,0.08); }
+    }
+    @keyframes aidaCursor {
+      0%, 55% { opacity: 0; left: 15%; top: 40%; }
+      62% { opacity: 1; left: 55%; top: 78%; }
+      72% { opacity: 1; left: 52%; top: 82%; transform: scale(0.85); }
+      84% { opacity: 1; left: 52%; top: 82%; transform: scale(1); }
+      94%, 100% { opacity: 0; left: 52%; top: 82%; }
+    }
+    @keyframes pdpPop {
+      0%, 70% { opacity: 0; transform: translateY(8px) scale(0.85); }
+      78%, 90% { opacity: 1; transform: translateY(-6px) scale(1); }
+      100% { opacity: 0; transform: translateY(-14px) scale(0.95); }
+    }
+
+    /* 2. Two Options Mini-Cartoon */
+    .opt-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .opt-box {
+      padding: 12px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.09);
+      background: rgba(255,255,255,0.03);
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 1.45;
+    }
+
+    .opt-box.bad { animation: optBad 5.4s infinite; }
+    .opt-box.good { animation: optGood 5.4s infinite; }
+    .opt-cursor { animation: optCursor 5.4s infinite; }
+
+    @keyframes optBad {
+      0%, 15% { opacity: 0.7; border-color: rgba(255,255,255,0.1); transform: translateX(0); }
+      24% { border-color: rgba(248,113,113,0.6); background: rgba(248,113,113,0.12); transform: translateX(-3px); }
+      28% { transform: translateX(3px); }
+      32% { transform: translateX(0); }
+      45%, 92% { opacity: 0.28; border-color: rgba(248,113,113,0.2); background: rgba(248,113,113,0.04); }
+      100% { opacity: 0.7; }
+    }
+    @keyframes optGood {
+      0%, 45% { opacity: 0.65; border-color: rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); transform: scale(1); }
+      58% { opacity: 1; border-color: rgba(52,211,153,0.65); background: rgba(52,211,153,0.16); transform: scale(1.03); }
+      66% { transform: scale(0.97); }
+      74%, 92% { opacity: 1; border-color: rgba(52,211,153,0.5); background: rgba(52,211,153,0.12); transform: scale(1); }
+      100% { opacity: 0.65; }
+    }
+    @keyframes optCursor {
+      0%, 10% { opacity: 0; left: 22%; top: 55%; }
+      20%, 34% { opacity: 1; left: 26%; top: 62%; }
+      54% { opacity: 1; left: 74%; top: 62%; transform: scale(1); }
+      66% { opacity: 1; left: 74%; top: 64%; transform: scale(0.84); }
+      85% { opacity: 1; left: 74%; top: 62%; transform: scale(1); }
+      95%, 100% { opacity: 0; left: 74%; top: 62%; }
+    }
+
+    /* 3. Three Steps Mini-Cartoon */
+    .steps3-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .s3-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-secondary);
+    }
+
+    .s3-row.r1 { animation: s3R1 5.4s infinite; }
+    .s3-row.r2 { animation: s3R2 5.4s infinite; }
+    .s3-row.r3 { animation: s3R3 5.4s infinite; }
+
+    @keyframes s3R1 {
+      0%, 8% { opacity: 0.35; border-color: rgba(255,255,255,0.07); }
+      18%, 90% { opacity: 1; color: #fff; border-color: rgba(147,197,253,0.45); background: rgba(147,197,253,0.08); }
+      100% { opacity: 0.35; }
+    }
+    @keyframes s3R2 {
+      0%, 30% { opacity: 0.35; border-color: rgba(255,255,255,0.07); }
+      42%, 90% { opacity: 1; color: #fff; border-color: rgba(147,197,253,0.45); background: rgba(147,197,253,0.08); }
+      100% { opacity: 0.35; }
+    }
+    @keyframes s3R3 {
+      0%, 55% { opacity: 0.35; border-color: rgba(255,255,255,0.07); transform: scale(1); }
+      68% { opacity: 1; color: var(--green); border-color: rgba(52,211,153,0.6); background: rgba(52,211,153,0.16); transform: scale(0.97); }
+      76%, 90% { opacity: 1; color: var(--green); border-color: rgba(52,211,153,0.45); background: rgba(52,211,153,0.1); transform: scale(1); }
+      100% { opacity: 0.35; }
+    }
+
+    /* Interactive 5-beat Phone Mini-Movie in 4.2 */
+    .phone-movie-wrap {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .phone-frame {
+      background: #08090c;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 26px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      min-height: 430px;
+    }
+
+    .phone-notch {
+      width: 76px;
+      height: 16px;
+      border-radius: 999px;
+      background: #14161c;
+      margin: 0 auto 14px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .phone-post {
+      background: #12141b;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.45s var(--ease-out);
+    }
+
+    .pm-block {
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      opacity: 0.25;
+      transform: translateY(4px);
+      transition: all 0.4s var(--ease-out);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .pm-block.shown {
+      opacity: 0.82;
+      transform: translateY(0);
+    }
+
+    .pm-block.active-beat {
+      opacity: 1;
+      transform: translateY(0) scale(1.015);
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 0 24px rgba(255, 255, 255, 0.06);
+    }
+
+    .pm-block.cta-beat.active-beat {
+      background: rgba(52, 211, 153, 0.16);
+      border-color: rgba(52, 211, 153, 0.5);
+      color: #fff;
+    }
+
+    .phone-controls {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .beat-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .beat-dot {
+      width: 24px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      border: none;
+      transition: all 0.25s ease;
+    }
+
+    .beat-dot.active {
+      width: 38px;
+      background: #ffffff;
+    }
+
+    .creo-step-item {
+      cursor: pointer;
+    }
+
+    .creo-step-item.active-step {
+      background: rgba(255, 255, 255, 0.065);
+      border-color: rgba(255, 255, 255, 0.24);
+      transform: translateX(4px);
+    }
+
+    @media (max-width: 960px) {
+      .phone-movie-wrap { grid-template-columns: 1fr; }
+    }
+
+    /* Footer */
+    footer {
+      padding: 56px 0 64px;
+      border-top: 1px solid var(--border);
+      margin-top: 48px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .delay-1 { transition-delay: 0.08s; }
+    .delay-2 { transition-delay: 0.16s; }
+    .delay-3 { transition-delay: 0.24s; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-metrics { grid-template-columns: repeat(2, 1fr); }
+      .split-grid,
+      .grid-2,
+      .cards-3,
+      .ladder,
+      .interactive-row,
+      .bento-6,
+      .savings-card,
+      .tools-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .chapter-banner { padding: 64px 0 40px; }
+      .hero-metrics { grid-template-columns: 1fr; }
+      .calc-grid { grid-template-columns: 1fr; }
+      .stat-kpis { grid-template-columns: 1fr; }
+      .card { padding: 22px; }
+      .nav-brand { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- Living Moving Grey-Black Gradient Background -->
+  <div class="bg-living"></div>
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+
+  <!-- Floating Navigation -->
+  <div class="nav-wrap">
+    <nav class="nav" aria-label="Навигация по главам">
+      <a href="#chapter-1" class="nav-brand">
+        <span class="brand-dot"></span>
+        <span>MAX &amp; Telegram</span>
+      </a>
+      <a href="#chapter-1" class="nav-link active">Глава 01 · Основы</a>
+      <a href="#chapter-2" class="nav-link">Глава 02 · Практика и анализ</a>
+      <a href="#chapter-3" class="nav-link">Глава 03 · Клиенты и фишки</a>
+      <a href="#chapter-4" class="nav-link">Глава 04 · Креативы и боты</a>
+    </nav>
+  </div>
+
+  <!-- ============================================================
+       ГЛАВА 01 · ЗАКУПЩИК РЕКЛАМЫ В MAX И TELEGRAM
+       ============================================================ -->
+  <header class="chapter-banner first-chapter container" id="chapter-1">
+    <div class="chapter-badge reveal visible">
+      <span class="pill">ГЛАВА 01</span>
+      <span>Обучение · MAX &amp; Telegram</span>
+    </div>
+
+    <h1 class="chapter-title reveal visible delay-1">Закупщик рекламы<br />в MAX и Telegram</h1>
+
+    <p class="chapter-sub reveal visible delay-2">
+      Фундамент профессии: кто такой закупщик, форматы оплаты, 6 методов торга, базовые сервисы аналитики и прозрачный учёт бюджета.
+    </p>
+
+    <div class="hero-actions reveal visible delay-3">
+      <a href="#p-1-1" class="btn btn-primary">
+        <span>Начать с Главы 01</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+      <a href="#chapter-2" class="btn btn-ghost">
+        <span>К Главе 02: Тесты и анализ</span>
+      </a>
+      <a href="#chapter-3" class="btn btn-ghost">
+        <span>К Главе 03: Клиенты и фишки</span>
+      </a>
+    </div>
+
+    <div class="chapter-toc reveal visible delay-3">
+      <a href="#p-1-1" class="toc-chip"><span class="num">1.1</span> Кто такой закупщик</a>
+      <a href="#p-1-2" class="toc-chip"><span class="num">1.2</span> Оплата за рекламу</a>
+      <a href="#p-1-3" class="toc-chip"><span class="num">1.3</span> Торг и 6 методов</a>
+      <a href="#p-1-4" class="toc-chip"><span class="num">1.4</span> Инструменты</a>
+      <a href="#p-1-5" class="toc-chip"><span class="num">1.5</span> Учёт закупов</a>
+    </div>
+
+    <div class="hero-metrics reveal visible delay-3">
+      <div class="metric-cell">
+        <div class="metric-label">01 / Модель</div>
+        <div class="metric-val">3 формата</div>
+        <div class="metric-note">Фикса, CPM и оплата за ПДП</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-label">02 / Навык</div>
+        <div class="metric-val">6 методов</div>
+        <div class="metric-note">Снижение цены на 10–30%</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-label">03 / Аналитика</div>
+        <div class="metric-val">TGStat &amp; Trustat</div>
+        <div class="metric-note">Охваты, ERR и источники залива</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-label">04 / Отчётность</div>
+        <div class="metric-val">Google Sheets</div>
+        <div class="metric-note">Прозрачный учёт в реальном времени</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1.1 -->
+    <section class="subsec" id="p-1-1">
+      <div class="section-head reveal">
+        <span class="section-tag">Подпункт 1.1 · Основы профессии</span>
+        <h2>Закупы — кто такой закупщик?</h2>
+        <p>
+          <strong>Закупщик</strong> — тот человек, который работает с бюджетом владельца и привлекает аудиторию в его канал.
+        </p>
+      </div>
+
+      <div class="split-grid">
+        <div class="card reveal">
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-num">01</div>
+              <div>
+                <div class="step-title">Рекламный пост (креатив / крео)</div>
+                <div class="step-desc">
+                  Существует рекламный пост (его ещё называют <em>креатив</em>, <em>крео</em>), который пишет креативщик — с ним вы будете взаимодействовать часто.
+                </div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">02</div>
+              <div>
+                <div class="step-title">Переговоры и покупка размещений</div>
+                <div class="step-desc">
+                  Вы берёте этот рекламный пост и пишете владельцам других каналов с целью купить у них рекламу, скидывая готовый рекламный пост.
+                </div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">03</div>
+              <div>
+                <div class="step-title">Переход аудитории в канал</div>
+                <div class="step-desc">
+                  Аудитория видит рекламный пост и переходит в канал, где вы являетесь закупщиком.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="note-banner">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <span>Это если коротко и тезисно, ведь подводных камней намного больше.</span>
+          </div>
+        </div>
+
+        <div class="card mockup-frame reveal delay-1">
+          <div>
+            <div class="mockup-topbar">
+              <div class="window-dots"><span></span><span></span><span></span></div>
+              <span class="mockup-label">ПРИМЕР · ЦЕПОЧКА ЗАКУПА</span>
+            </div>
+
+            <div class="tg-post-mock" style="margin-top: 16px;">
+              <div class="tg-post-head">
+                <div class="tg-channel">
+                  <div class="tg-avatar">КР</div>
+                  <span>Канал-донор</span>
+                </div>
+                <span class="badge mono-bright">Рекламное крео</span>
+              </div>
+              <div class="tg-post-body">
+                <strong>Как системно приводить подписчиков без слива бюджета?</strong><br />
+                Собрали пошаговый разбор закупов, формулы CPM и рабочую таблицу учёта в одном канале.
+              </div>
+              <div class="tg-cta-link">Перейти в канал клиента →</div>
+              <div class="tg-post-meta">
+                <span>1/24 · удаление через 24ч</span>
+                <span>👁 4.5K · 18:00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flow-diagram">
+            <div class="flow-node">
+              <div class="fn-k">Шаг 1</div>
+              <div class="fn-v">Креативщик</div>
+            </div>
+            <div class="flow-node highlight">
+              <div class="fn-k">Шаг 2</div>
+              <div class="fn-v">Закупщик</div>
+            </div>
+            <div class="flow-node">
+              <div class="fn-k">Шаг 3</div>
+              <div class="fn-v">Приток ПДП</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.2 -->
+    <section class="subsec" id="p-1-2">
+      <div class="section-head reveal">
+        <span class="section-tag">Подпункт 1.2 · Финансы и расчёты</span>
+        <h2>Оплата за рекламу</h2>
+        <p>Существует несколько вариантов оплаты за рекламу, которую вы размещаете в каналах других владельцев.</p>
+      </div>
+
+      <div class="cards-3">
+        <div class="card pay-card reveal">
+          <div>
+            <div class="pay-head">
+              <span class="badge blue">Вариант 01</span>
+              <span class="badge">Стандарт</span>
+            </div>
+            <h3>Фикса (фиксированная стоимость)</h3>
+            <p>
+              Стандартный вариант: производится полная оплата, после этого размещается пост. Обычно примерно рассчитывается по CPM — цене за 1 000 просмотров на посте за 24 часа.
+            </p>
+          </div>
+          <div class="formula-box">
+            <span class="muted">Ориентир и проверка охвата</span>
+            1 000 CPM = 1 000 ₽ / 1 000 просм.<br />
+            <span style="color: var(--text-secondary); font-size: 11.5px;">Помогает узнать охват сервис Trustat</span>
+          </div>
+        </div>
+
+        <div class="card pay-card reveal delay-1">
+          <div>
+            <div class="pay-head">
+              <span class="badge green">Вариант 02</span>
+              <span class="badge">По факту</span>
+            </div>
+            <h3>Оплата по CPM</h3>
+            <p>
+              Оплата производится после 24 или 48 часов, когда пост уже удалён. При таком варианте размещения считается адекватным просить предоплату (но часто и не просят).
+            </p>
+          </div>
+          <div class="formula-box">
+            <span class="muted">Пример расчёта</span>
+            4 500 охвата × 0.8 (800 CPM) = <strong style="color: var(--green);">3 600 ₽</strong>
+          </div>
+        </div>
+
+        <div class="card pay-card reveal delay-2">
+          <div>
+            <div class="pay-head">
+              <span class="badge amber">Вариант 03</span>
+              <span class="badge">Редкий</span>
+            </div>
+            <h3>По ПДП (за подписчика)</h3>
+            <p>
+              Самый редкий вариант, используют его в основном в небольших тематиках. Заранее обсуждается цена ПДП с админом, расчёт производится через указанное время.
+            </p>
+          </div>
+          <div class="formula-box">
+            <span class="muted">Пруф / доказательство</span>
+            Скриншот пригласительной ссылки с приходом ПДП
+          </div>
+        </div>
+      </div>
+
+      <div class="interactive-row">
+        <div class="card reveal">
+          <div class="pay-head">
+            <div>
+              <span class="badge mono-bright" style="margin-bottom: 10px;">Интерактив</span>
+              <h3 style="font-size: 18px; font-weight: 600;">Калькулятор оплаты по CPM</h3>
+            </div>
+            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);">ПОСТ 24 / 48 ЧАСОВ</span>
+          </div>
+
+          <div class="calc-grid">
+            <div class="field">
+              <label for="reachRange">
+                <span>Охват поста (просмотры)</span>
+                <span class="val" id="reachVal">4 500</span>
+              </label>
+              <input type="range" id="reachRange" min="500" max="50000" step="500" value="4500" />
+            </div>
+
+            <div class="field">
+              <label for="cpmRange">
+                <span>Ставка CPM (₽ за 1 000)</span>
+                <span class="val" id="cpmVal">800 ₽</span>
+              </label>
+              <input type="range" id="cpmRange" min="200" max="3000" step="50" value="800" />
+            </div>
+          </div>
+
+          <div class="calc-result">
+            <div class="res-formula" id="cpmFormula">4 500 × 0.8 (800 CPM)</div>
+            <div class="res-price" id="cpmTotal">3 600 ₽</div>
+          </div>
+        </div>
+
+        <div class="card reveal delay-1">
+          <div class="pay-head">
+            <span class="badge amber">Пример пруфа</span>
+            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);">ПРИГЛАСИТЕЛЬНАЯ ССЫЛКА</span>
+          </div>
+          <h3 style="font-size: 16px; font-weight: 600; margin-top: 12px;">Скриншот ссылки для расчёта по ПДП</h3>
+          <div class="proof-mock">
+            <div class="proof-row">
+              <span class="k">Ссылка</span>
+              <span class="v">t.me/+k9X2m...8qL</span>
+            </div>
+            <div class="proof-row">
+              <span class="k">Название</span>
+              <span class="v">Закуп · Канал #14</span>
+            </div>
+            <div class="proof-row">
+              <span class="k">Присоединились</span>
+              <span class="v" style="color: var(--green);">+84 ПДП</span>
+            </div>
+            <div class="proof-row">
+              <span class="k">Цена × Итог</span>
+              <span class="v">45 ₽ → 3 780 ₽</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.3 -->
+    <section class="subsec" id="p-1-3">
+      <div class="section-head reveal">
+        <span class="section-tag">Подпункт 1.3 · Главный рычаг эффективности</span>
+        <h2>Грамотный закупщик обязан уметь выбивать адекватную цену</h2>
+        <p>
+          А как это сделать? Логично — <strong>торговаться</strong>. Намного проще привести подписчика в рынок либо ниже, если банально сбивать цены. Даже сбивая условные 10% от цены, на крупных бюджетах на выходе получаются сотни тысяч сэкономленных рублей.
+        </p>
+      </div>
+
+      <div class="bento-6">
+        <div class="card method-card reveal">
+          <div>
+            <div class="method-top">
+              <span class="method-idx">МЕТОД 01</span>
+              <span class="badge blue">2+ места</span>
+            </div>
+            <h3>Опт</h3>
+            <p>Самый простой, но не всегда доступный вариант: если ты готов закрыть от 2-х мест здесь и сейчас — смело проси скидку.</p>
+          </div>
+          <div class="mini-visual"><span style="color: var(--text-muted);">Аргумент:</span> «Забираю 3 места сразу, сделаем -15%?»</div>
+        </div>
+
+        <div class="card method-card reveal delay-1">
+          <div>
+            <div class="method-top">
+              <span class="method-idx">МЕТОД 02</span>
+              <span class="badge red">Аналитика</span>
+            </div>
+            <h3>Статистика</h3>
+            <p>Каждая мелочь важна: минус на графике в TGStat, ERR (охват в % за 24ч в Trustat) ниже среднего по рынку, залив на байтовый пост или в дешёвой тематике — напрямую говорим об этом админу.</p>
+          </div>
+          <div class="mini-visual" style="display:flex; justify-content:space-between;">
+            <span>ERR 24ч: <strong style="color: var(--red);">11.2% ↓</strong></span>
+            <span style="color: var(--text-muted);">график в минусе</span>
+          </div>
+        </div>
+
+        <div class="card method-card reveal delay-2">
+          <div>
+            <div class="method-top">
+              <span class="method-idx">МЕТОД 03</span>
+              <span class="badge green">-10% — -30%</span>
+            </div>
+            <h3>Гарь (горящее место)</h3>
+            <p>Горящее место, которое не закрывается. В админских чатах админ готов скинуть 10–30%, лишь бы слот забрали.</p>
+          </div>
+          <div class="mini-visual" style="display:flex; justify-content:space-between;">
+            <span style="color: var(--amber);">🔥 Слот сегодня 19:00</span>
+            <span style="color: var(--green);">-25%</span>
+          </div>
+        </div>
+
+        <div class="card method-card reveal">
+          <div>
+            <div class="method-top">
+              <span class="method-idx">МЕТОД 04</span>
+              <span class="badge">СБ / ВС</span>
+            </div>
+            <h3>Выходные и праздники</h3>
+            <p>В эти дни реклама закрывается хуже, что часто приводит к «гари». Вовлечённость и охваты падают — повод сбить цену.</p>
+          </div>
+          <div class="mini-visual" style="display:flex; justify-content:space-between;">
+            <span style="color:var(--text-muted);">ПН ВТ СР ЧТ ПТ</span>
+            <span style="color:#ffffff; font-weight:600;">СБ ВС ↓</span>
+          </div>
+        </div>
+
+        <div class="card method-card reveal delay-1">
+          <div>
+            <div class="method-top">
+              <span class="method-idx">МЕТОД 05</span>
+              <span class="badge green">Лайт-крео</span>
+            </div>
+            <h3>Рекламный пост</h3>
+            <p>Если он лайтовый (без мата, пошлостей и т. д.), а в канале часто выходят треш-посты — твой пост не вызовет массы отписок, на этом нужно сыграть.</p>
+          </div>
+          <div class="mini-visual"><span style="color: var(--green);">✓ Безопасный пост</span> · минимум отписок</div>
+        </div>
+
+        <div class="card method-card reveal delay-2">
+          <div>
+            <div class="method-top">
+              <span class="method-idx">МЕТОД 06</span>
+              <span class="badge">МЦА / ЖЦА / СЦА</span>
+            </div>
+            <h3>Пол аудитории</h3>
+            <p>Закупая под МЦА/ЖЦА (мужская/женская ЦА, есть ещё СЦА — смешанная), иногда берём каналы 40/60 или 50/50 — конверсия хуже, админы часто идут навстречу.</p>
+          </div>
+          <div class="mini-visual">
+            <div style="display:flex; justify-content:space-between; font-size:11px;">
+              <span>МЦА 50%</span>
+              <span style="color:var(--text-secondary);">ЖЦА 50%</span>
+            </div>
+            <div class="gender-bar">
+              <div class="gender-m"></div>
+              <div class="gender-f"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card savings-card reveal">
+        <div>
+          <span class="badge green" style="margin-bottom: 12px;">Эффект торга на дистанции</span>
+          <h3 style="font-size: 20px; font-weight: 600; margin-bottom: 8px;">Сколько экономят 10–30% скидки?</h3>
+          <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 20px;">
+            Покрути ползунки, чтобы увидеть, во что превращается системный торг на реальном рекламном бюджете.
+          </p>
+          <div class="calc-grid" style="margin-top: 0;">
+            <div class="field">
+              <label for="budgetRange">
+                <span>Бюджет на закуп</span>
+                <span class="val" id="budgetVal">1 000 000 ₽</span>
+              </label>
+              <input type="range" id="budgetRange" min="100000" max="5000000" step="100000" value="1000000" />
+            </div>
+            <div class="field">
+              <label for="discountRange">
+                <span>Средняя скидка</span>
+                <span class="val" id="discountVal">10%</span>
+              </label>
+              <input type="range" id="discountRange" min="5" max="30" step="1" value="10" />
+            </div>
+          </div>
+        </div>
+
+        <div class="savings-big">
+          <div class="lbl">Сэкономлено клиенту</div>
+          <div class="num" id="savedAmount">100 000 ₽</div>
+          <div class="sub">Дополнительный бюджет на новые закупы и подписчиков</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.4 -->
+    <section class="subsec" id="p-1-4">
+      <div class="section-head reveal">
+        <span class="section-tag">Подпункт 1.4 · Стек закупщика</span>
+        <h2>Инструменты для работы</h2>
+        <p><strong>TGStat</strong> и <strong>Trustat</strong> — обязательные инструменты для анализа каналов и проверки охватов.</p>
+      </div>
+
+      <div class="tools-grid">
+        <div class="tool-stack">
+          <div class="card tool-item reveal">
+            <div class="tool-header">
+              <div class="tool-name">
+                <div class="tool-icon">TG</div>
+                <span>TGStat</span>
+              </div>
+              <a href="https://tgstat.ru" target="_blank" rel="noopener noreferrer" class="tool-link">
+                tgstat.ru ↗
+              </a>
+            </div>
+            <p style="font-size: 14px; color: var(--text-secondary);">
+              Самый эффективный сайт для статистики канала и источников залива канала (откуда и какими креативами привлекались подписчики).
+            </p>
+          </div>
+
+          <div class="card tool-item reveal delay-1">
+            <div class="tool-header">
+              <div class="tool-name">
+                <div class="tool-icon">TR</div>
+                <span>Trustat</span>
+              </div>
+              <span class="badge">Охваты &amp; ERR</span>
+            </div>
+            <p style="font-size: 14px; color: var(--text-secondary);">
+              Сервис для проверки реального охвата поста и показателя <strong>ERR</strong> (охват в % за 24 часа) перед покупкой фиксированных размещений.
+            </p>
+          </div>
+        </div>
+
+        <div class="card analytics-mock reveal delay-1">
+          <div class="mockup-topbar">
+            <div class="window-dots"><span></span><span></span><span></span></div>
+            <span class="mockup-label">ПРИМЕР АНАЛИТИКИ · TGSTAT / TRUSTAT</span>
+          </div>
+
+          <div class="stat-kpis">
+            <div class="kpi-box">
+              <div class="k">ПОДПИСЧИКИ</div>
+              <div class="v">42 810</div>
+              <div class="d" style="color: var(--red);">-340 за 7д</div>
+            </div>
+            <div class="kpi-box">
+              <div class="k">ОХВАТ 24Ч</div>
+              <div class="v">4 850</div>
+              <div class="d" style="color: var(--text-muted);">средний пост</div>
+            </div>
+            <div class="kpi-box">
+              <div class="k">ERR 24Ч</div>
+              <div class="v" style="color: var(--amber);">11.3%</div>
+              <div class="d" style="color: var(--amber);">ниже рынка</div>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <div class="chart-header">
+              <span>Динамика подписчиков (30 дней)</span>
+              <span class="badge red" style="font-size:10px; padding:2px 8px;">Повод для торга</span>
+            </div>
+            <svg class="chart-svg" viewBox="0 0 420 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#d4d7df" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#d4d7df" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="25" x2="420" y2="25" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4 4"/>
+              <line x1="0" y1="60" x2="420" y2="60" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4 4"/>
+              <line x1="0" y1="95" x2="420" y2="95" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4 4"/>
+              <path d="M0 72 C45 64, 75 45, 120 42 C165 39, 195 24, 245 32 C285 38, 315 62, 355 74 C380 82, 400 80, 420 86 L420 110 L0 110 Z" fill="url(#chartGrad)"/>
+              <path class="chart-line" d="M0 72 C45 64, 75 45, 120 42 C165 39, 195 24, 245 32 C285 38, 315 62, 355 74 C380 82, 400 80, 420 86" stroke="#e5e7eb" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="355" cy="74" r="5" fill="#050506" stroke="#f87171" stroke-width="2.5"/>
+              <rect x="295" y="42" width="118" height="22" rx="6" fill="rgba(248,113,113,0.16)" stroke="rgba(248,113,113,0.4)"/>
+              <text x="354" y="57" text-anchor="middle" fill="#fca5a5" font-size="10" font-family="JetBrains Mono, monospace">Отписки · -340</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.5 -->
+    <section class="subsec" id="p-1-5">
+      <div class="section-head reveal">
+        <span class="section-tag">Подпункт 1.5 · Системность и прозрачность</span>
+        <h2>Ведение учёта закупов</h2>
+        <p>
+          Ведётся <strong>только в Google Таблице</strong>, чтобы клиент мог сам следить за процессом, а не запрашивать Excel. Можете адаптировать шаблон под себя.
+        </p>
+      </div>
+
+      <div class="card sheet-card reveal">
+        <div class="sheet-header">
+          <div>
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;">
+              <span class="badge green">Google Sheets</span>
+              <span style="font-family:var(--font-mono); font-size:12px; color:var(--text-muted);">LIVE-ДОСТУП ДЛЯ КЛИЕНТА</span>
+            </div>
+            <h3 style="font-size:18px; font-weight:600;">Пример таблицы учёта закупов</h3>
+          </div>
+          <a href="https://docs.google.com/spreadsheets/d/1FqeQlZUiMDvUCjpfcOrx36x55GvoziMCySxze-vo3qI/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:10px 18px; font-size:13px;">
+            <span>Открыть пример таблицы ↗</span>
+          </a>
+        </div>
+
+        <div class="sheet-table-wrap">
+          <table class="sheet-table">
+            <thead>
+              <tr>
+                <th>Дата</th>
+                <th>Канал</th>
+                <th>Формат</th>
+                <th>Охват 24ч</th>
+                <th>CPM</th>
+                <th>Скидка</th>
+                <th>Цена</th>
+                <th>ПДП</th>
+                <th>Цена ПДП</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">12.12</td>
+                <td class="strong">@biz_insights_ru</td>
+                <td><span class="badge blue">Фикса</span></td>
+                <td class="mono">5 200</td>
+                <td class="mono">850 ₽</td>
+                <td class="mono" style="color: var(--green);">-15% (Опт)</td>
+                <td class="mono strong">4 420 ₽</td>
+                <td class="mono">98</td>
+                <td class="mono" style="color: var(--green);">45.1 ₽</td>
+              </tr>
+              <tr>
+                <td class="mono">13.12</td>
+                <td class="strong">@marketing_daily</td>
+                <td><span class="badge green">CPM</span></td>
+                <td class="mono">4 500</td>
+                <td class="mono">800 ₽</td>
+                <td class="mono" style="color: var(--text-muted);">—</td>
+                <td class="mono strong">3 600 ₽</td>
+                <td class="mono">82</td>
+                <td class="mono" style="color: var(--green);">43.9 ₽</td>
+              </tr>
+              <tr>
+                <td class="mono">14.12</td>
+                <td class="strong">@tech_news_max</td>
+                <td><span class="badge blue">Фикса</span></td>
+                <td class="mono">8 100</td>
+                <td class="mono">700 ₽</td>
+                <td class="mono" style="color: var(--green);">-25% (Гарь)</td>
+                <td class="mono strong">5 670 ₽</td>
+                <td class="mono">134</td>
+                <td class="mono" style="color: var(--green);">42.3 ₽</td>
+              </tr>
+              <tr>
+                <td class="mono">15.12</td>
+                <td class="strong">@niche_channel</td>
+                <td><span class="badge amber">По ПДП</span></td>
+                <td class="mono">2 400</td>
+                <td class="mono">—</td>
+                <td class="mono" style="color: var(--text-muted);">Пруф-ссылка</td>
+                <td class="mono strong">3 780 ₽</td>
+                <td class="mono">84</td>
+                <td class="mono" style="color: var(--green);">45.0 ₽</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sheet-footer">
+          <span>Демонстрационные строки для наглядности — оригинал доступен по кнопке выше.</span>
+          <span style="font-family: var(--font-mono); color: var(--text-primary);">Можете адаптировать под себя</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ГЛАВА 02 · ПРАКТИКА ЗАКУПОВ И АНАЛИЗ КАНАЛОВ
+         ============================================================ -->
+    <div class="chapter-banner" id="chapter-2">
+      <div class="chapter-divider"></div>
+      <div class="chapter-badge reveal">
+        <span class="pill">ГЛАВА 02</span>
+        <span>От тестов до масштабирования</span>
+      </div>
+      <h2 class="chapter-title reveal delay-1">Практика закупов<br />и анализ каналов</h2>
+      <p class="chapter-sub reveal delay-2">
+        Пошаговая схема тестирования креативов, переход к основному объёму, поиск площадок, глубокий аудит каналов и работа со смежными тематиками.
+      </p>
+      <div class="chapter-toc reveal delay-2">
+        <a href="#p-2-1" class="toc-chip"><span class="num">2.1</span> Тестовый закуп</a>
+        <a href="#p-2-2" class="toc-chip"><span class="num">2.2</span> Основной закуп</a>
+        <a href="#p-2-3" class="toc-chip"><span class="num">2.3</span> Поиск каналов</a>
+        <a href="#p-2-4" class="toc-chip"><span class="num">2.4</span> Анализ канала</a>
+        <a href="#p-2-5" class="toc-chip"><span class="num">2.5</span> Смежные тематы</a>
+      </div>
+    </div>
+
+    <!-- 2.1 Тестовый закуп -->
+    <section class="subsec" id="p-2-1">
+      <div class="section-head reveal">
+        <span class="section-tag">Подпункт 2.1 · Старт работы</span>
+        <h2>Тестовый закуп</h2>
+        <p>
+          Этап, с которого начинается работа: понять, рабочий пост или нет, просто посмотрев на него, невозможно. Сначала определяем целевую аудиторию, с которой предстоит работать — для этого не нужны специальные инструменты.
+        </p>
+      </div>
+
+      <!-- 1. Поиск каналов для теста -->
+      <div class="card reveal" style="margin-bottom: 20px;">
+        <div class="pay-head" style="margin-bottom: 18px;">
+          <h3 style="font-size: 19px; font-weight: 600;">1. Поиск каналов для теста — 3 ключевых момента</h3>
+          <a href="https://tgstat.ru/" target="_blank" rel="noopener noreferrer" class="tool-link">Открыть tgstat.ru ↗</a>
+        </div>
+
+        <div class="cards-3">
+          <div class="step-item" style="grid-template-columns: 1fr; gap: 8px;">
+            <span class="badge mono-bright" style="width: fit-content;">01 · Крео залива</span>
+            <div class="step-title">Крео, на который залит канал</div>
+            <div class="step-desc">
+              Открываем <strong>tgstat.ru</strong>, переходим в раздел <em>«Цитирование»</em> и видим, откуда и на какой пост привлекались подписчики.
+            </div>
+          </div>
+
+          <div class="step-item" style="grid-template-columns: 1fr; gap: 8px;">
+            <span class="badge mono-bright" style="width: fit-content;">02 · Уровень контента</span>
+            <div class="step-title">Контент канала</div>
+            <div class="step-desc">
+              Он должен быть на высоком уровне, если нужна серьёзная аудитория, либо простым — если нужна дешёвая аудитория.
+            </div>
+          </div>
+
+          <div class="step-item" style="grid-template-columns: 1fr; gap: 8px;">
+            <span class="badge mono-bright" style="width: fit-content;">03 · Живая ЦА</span>
+            <div class="step-title">Комментарии</div>
+            <div class="step-desc">
+              В идеале они должны быть открыты: переходим в обсуждения и лично смотрим аватарки и профили подписчиков.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Лестница тестового закупа -->
+      <div class="card reveal delay-1">
+        <div class="pay-head">
+          <h3 style="font-size: 19px; font-weight: 600;">2. Лестница тестового закупа</h3>
+          <span class="badge mono-bright">Тест → Покрупнее → Крупный</span>
+        </div>
+
+        <div class="ladder">
+          <div class="ladder-step">
+            <div>
+              <span class="badge blue" style="margin-bottom: 10px;">Этап 01 · Малые каналы</span>
+              <div class="ladder-price">500 – 2 000 ₽</div>
+            </div>
+            <p style="font-size: 13.8px; color: var(--text-secondary);">
+              Заказываем или пишем <strong>2–3 рекламных поста</strong> и размещаем их в <strong>3–5 каналах</strong> с небольшим прайсом, не забывая торговаться.
+            </p>
+            <div class="mini-visual">
+              Результат ниже рынка → идём дальше.<br />
+              Нет → креативщик переписывает крео.
+            </div>
+          </div>
+
+          <div class="ladder-step">
+            <div>
+              <span class="badge green" style="margin-bottom: 10px;">Этап 02 · Средние каналы</span>
+              <div class="ladder-price">до 5 000 ₽</div>
+            </div>
+            <p style="font-size: 13.8px; color: var(--text-secondary);">
+              Масштабируем тест на средние площадки. Проверяем, держится ли цена подписчика на нужном уровне.
+            </p>
+            <div class="mini-visual">
+              Если результат остаётся прежним → переходим к финальному тесту.
+            </div>
+          </div>
+
+          <div class="ladder-step">
+            <div>
+              <span class="badge amber" style="margin-bottom: 10px;">Этап 03 · Финальные тесты</span>
+              <div class="ladder-price">до 10 000 ₽</div>
+            </div>
+            <p style="font-size: 13.8px; color: var(--text-secondary);">
+              Закупы в крупных каналах. С них всегда выходит на <strong>10–15% дороже</strong> — это абсолютно нормально. После этого переходим к основному закупу.
+            </p>
+            <div class="mini-visual">
+              Подтверждено → готовность к объёму.
+            </div>
+          </div>
+        </div>
+
+        <div class="note-banner warn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; margin-top:2px;"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>
+            <strong>Главное правило:</strong> схема не универсальна — при бюджете 100 000 ₽ нет смысла лезть в крупные каналы. Улови принцип: <em>тест → тест покрупнее → тест крупный</em>. Если где-то сомневаешься — повтори тест ещё раз. Лучше чуть растянуть срок, чем слить деньги в трубу.
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.2 Основной закуп -->
+    <section class="subsec" id="p-2-2">
+      <div class="section-head reveal">
+        <span class="section-tag">Подпункт 2.2 · Выход на объём</span>
+        <h2>Основной закуп</h2>
+        <p>Когда с тестами закончено, можно вливать на объём. На этом этапе держим в фокусе три ключевых аспекта.</p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 18px;">
+        <div class="card reveal">
+          <div class="pay-head" style="margin-bottom: 12px;">
+            <span class="badge mono-bright">Аспект 01</span>
+            <span class="badge">До 2–3 недель</span>
+          </div>
+          <h3 style="font-size: 19px; font-weight: 600; margin-bottom: 8px;">1. Сроки залива</h3>
+          <p style="font-size: 14px; color: var(--text-secondary);">
+            Обговариваются с клиентом заранее. В обычной ситуации срок не должен превышать <strong>2–3 недель</strong>. Важно понимать баланс: чем быстрее залив — тем быстрее окуп, но выше риск. И наоборот.
+          </p>
+        </div>
+
+        <div class="card reveal delay-1">
+          <div class="pay-head" style="margin-bottom: 12px;">
+            <span class="badge mono-bright">Аспект 02</span>
+            <span class="badge green">Пауза 10–15 дней</span>
+          </div>
+          <h3 style="font-size: 19px; font-weight: 600; margin-bottom: 8px;">2. Повторные закупы</h3>
+          <p style="font-size: 14px; color: var(--text-secondary);">
+            Если в канале вышел хороший результат, рекламу можно повторить, но <strong>не ранее чем через 10–15 дней</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- 3. Открытый или закрытый канал -->
+      <div class="card reveal">
+        <div class="pay-head" style="margin-bottom: 18px;">
+          <h3 style="font-size: 19px; font-weight: 600;">3. Открытый или закрытый канал — сравнение</h3>
+          <span class="badge">Выбор формата</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="step-item" style="grid-template-columns: 1fr; padding: 22px;">
+            <div class="pay-head">
+              <strong style="font-size: 17px;">Открытый канал</strong>
+              <span class="badge green">Лояльность и ERR</span>
+            </div>
+            <ul class="compare-list">
+              <li><span class="sym plus">+</span> Более лояльная аудитория</li>
+              <li><span class="sym plus">+</span> Выше ERR</li>
+              <li><span class="sym plus">+</span> Меньше отписок</li>
+              <li><span class="sym plus">+</span> Трафик из поиска (иногда)</li>
+              <li><span class="sym minus">−</span> Льётся дороже</li>
+              <li><span class="sym minus">−</span> Нельзя подключить бота</li>
+            </ul>
+          </div>
+
+          <div class="step-item" style="grid-template-columns: 1fr; padding: 22px;">
+            <div class="pay-head">
+              <strong style="font-size: 17px;">Закрытый канал</strong>
+              <span class="badge blue">Цена ПДП и боты</span>
+            </div>
+            <ul class="compare-list">
+              <li><span class="sym plus">+</span> Льётся дешевле</li>
+              <li><span class="sym plus">+</span> Можно подключить бота</li>
+              <li><span class="sym minus">−</span> Менее лояльная аудитория</li>
+              <li><span class="sym minus">−</span> Ниже ERR</li>
+              <li><span class="sym minus">−</span> Больше отписок</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.3 Поиск каналов -->
+    <section class="subsec" id="p-2-3">
+      <div class="section-head reveal">
+        <span class="section-tag">Подпункт 2.3 · Сбор базы</span>
+        <h2>Поиск каналов для закупа</h2>
+        <p>Два рабочих подхода к формированию списка площадок под размещение.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card reveal">
+          <span class="badge mono-bright" style="margin-bottom: 14px;">Вариант А · Быстрый старт</span>
+          <h3 style="font-size: 19px; font-weight: 600; margin-bottom: 10px;">Копировать закуп эталонного канала</h3>
+          <p style="font-size: 14.2px; color: var(--text-secondary);">
+            Найти один качественный канал в нужном темате и изучить его под лупой. Если всё хорошо по статистике и заливам — можно копировать его закуп.
+          </p>
+        </div>
+
+        <div class="card reveal delay-1">
+          <span class="badge mono-bright" style="margin-bottom: 14px;">Вариант Б · Системный</span>
+          <h3 style="font-size: 19px; font-weight: 600; margin-bottom: 10px;">Собрать собственную базу</h3>
+          <p style="font-size: 14.2px; color: var(--text-secondary);">
+            Сформировать личную проверенную базу площадок, вручную изучая множество каналов по отдельности.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.4 Анализ канала -->
+    <section class="subsec" id="p-2-4">
+      <div class="section-head reveal">
+        <span class="section-tag">Подпункт 2.4 · Глубокий аудит</span>
+        <h2>Анализ канала</h2>
+        <p>Чек-лист из 6 пунктов, который защищает бюджет от накрутки, ботов и мёртвых каналов.</p>
+      </div>
+
+      <div class="bento-6">
+        <div class="card method-card reveal">
+          <div>
+            <div class="method-top">
+              <span class="method-idx">ПУНКТ А</span>
+              <span class="badge amber">Критично</span>
+            </div>
+            <h3>Где закупал и на какой пост</h3>
+            <p>В канал, залитый на прямой пост, идёт только прямой, в байт — только байт. Реклама должна закупаться только в своей либо схожей тематике.</p>
+          </div>
+          <div class="mini-visual" style="color: #fde68a; border-color: rgba(251,191,36,0.28);">
+            ⚠ Всегда смотри историю закупа с самого начала!
+          </div>
+        </div>
+
+        <div class="card method-card reveal delay-1">
+          <div>
+            <div class="method-top">
+              <span class="method-idx">ПУНКТ Б</span>
+              <span class="badge blue">График</span>
+            </div>
+            <h3>Рост и падение на графике</h3>
+            <p>Если есть приход подписчиков — должны быть упоминания в других каналах в эти даты. Нет упоминаний → накрут, внешний трафик или залив из ботов.</p>
+          </div>
+          <div class="mini-visual">Проще написать админу и спросить, а не сразу отправлять канал в помойку.</div>
+        </div>
+
+        <div class="card method-card reveal delay-2">
+          <div>
+            <div class="method-top">
+              <span class="method-idx">ПУНКТ В</span>
+              <span class="badge green">Норма 5–10%</span>
+            </div>
+            <h3>Реакции, комменты и репосты</h3>
+            <p>Если их нет — скорее всего с каналом что-то не так. Если мало — вовлечённость низкая. Если много (5–10%) — всё хорошо.</p>
+          </div>
+          <div class="mini-visual" style="display:flex; justify-content:space-between;">
+            <span>Вовлечённость</span>
+            <span style="color: var(--green);">5–10% ✓</span>
+          </div>
+        </div>
+
+        <div class="card method-card reveal">
+          <div>
+            <div class="method-top">
+              <span class="method-idx">ПУНКТ Г</span>
+              <span class="badge red">Проверка на ботов</span>
+            </div>
+            <h3>Отписки</h3>
+            <p>После закупа всегда идёт небольшой естественный отток аудитории. Если отписок нет вообще — это боты.</p>
+          </div>
+          <div class="mini-visual">0 отписок после залива = красный флаг.</div>
+        </div>
+
+        <div class="card method-card reveal delay-1">
+          <div>
+            <div class="method-top">
+              <span class="method-idx">ПУНКТ Д</span>
+              <span class="badge">Ребрендинг</span>
+            </div>
+            <h3>История названий канала</h3>
+            <p>Обязательно проверяй, чем канал был раньше: вчерашние мемы могли просто переделать в «экономику».</p>
+          </div>
+          <div class="mini-visual">Мемы → «Инвестиции и Экономика» ✕</div>
+        </div>
+
+        <div class="card method-card reveal delay-2">
+          <div>
+            <div class="method-top">
+              <span class="method-idx">ПУНКТ Е</span>
+              <span class="badge green">+++ / Красная стата</span>
+            </div>
+            <h3>Стабильность закупов</h3>
+            <p>В идеале брать рекламу на зелёных плюсах (+++), но даже на красной статистике можно выбить скидки и получить дешёвого ПДП.</p>
+          </div>
+          <div class="mini-visual">Красная стата = сильный аргумент для скидки.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.5 Смежные тематы -->
+    <section class="subsec" id="p-2-5">
+      <div class="section-head reveal">
+        <span class="section-tag">Подпункт 2.5 · Расширение охвата</span>
+        <h2>Смежные тематы</h2>
+        <p>
+          Перед тем как ставить пост в смежные тематики, обязательно протестируй его именно в них — не все креативы туда заходят.
+        </p>
+      </div>
+
+      <div class="card reveal">
+        <div class="split-grid" style="align-items: center;">
+          <div>
+            <span class="badge amber" style="margin-bottom: 12px;">Обязательная проверка в TGStat</span>
+            <h3 style="font-size: 19px; font-weight: 600; margin-bottom: 10px;">Удели минуту перед каждым закупом</h3>
+            <p style="font-size: 14.2px; color: var(--text-secondary);">
+              Сегодня в канале отлично льётся МЦА, а завтра админ закупает ЖЦА — и всё, «закрылась лавочка». Особенно внимательно проверяй это в каналах по <strong>психологии и сексологии</strong>.
+            </p>
+          </div>
+
+          <div class="step-item" style="grid-template-columns: 1fr; padding: 20px;">
+            <div class="metric-label" style="margin-bottom: 2px;">Основные смежные тематы под МЦА</div>
+            <div class="tag-cloud">
+              <span class="topic-pill">Новости</span>
+              <span class="topic-pill">Треш</span>
+              <span class="topic-pill">Сексология</span>
+              <span class="topic-pill">Психо</span>
+              <span class="topic-pill">Юмор</span>
+              <span class="topic-pill">Познавалки</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ГЛАВА 03 · КЛИЕНТЫ, ФИШКИ ЭКОНОМИИ И СТОП-ПРАВИЛА
+         ============================================================ -->
+    <div class="chapter-banner" id="chapter-3">
+      <div class="chapter-divider"></div>
+      <div class="chapter-badge reveal">
+        <span class="pill">ГЛАВА 03</span>
+        <span>Рост в профессии и практика</span>
+      </div>
+      <h2 class="chapter-title reveal delay-1">Клиенты, фишки экономии<br />и стоп-правила</h2>
+      <p class="chapter-sub reveal delay-2">
+        Как войти в рынок без репутации, выйти на крупные бюджеты, сэкономить десятки процентов на рабочих фишках и избежать главных ошибок.
+      </p>
+      <div class="chapter-toc reveal delay-2">
+        <a href="#p-3-1" class="toc-chip"><span class="num">3.1</span> Где взять клиентов</a>
+        <a href="#p-3-2" class="toc-chip"><span class="num">3.2</span> Фишки экономии и таблица</a>
+        <a href="#p-3-3" class="toc-chip"><span class="num">3.3</span> Чего не делать</a>
+      </div>
+    </div>
+
+    <!-- 3.1 Где взять клиента -->
+    <section class="subsec" id="p-3-1">
+      <div class="section-head reveal">
+        <span class="section-tag">Подпункт 3.1 · Вход в рынок и рост</span>
+        <h2>А где же взять клиента и выйти на крупных?</h2>
+        <p>
+          Хайп на профессию в последнее время нереальный, поэтому если есть сильное желание развиваться — придётся попотеть и системно влиться в рынок.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card reveal">
+          <span class="badge mono-bright" style="margin-bottom: 14px;">Старт без кейсов</span>
+          <h3 style="font-size: 19px; font-weight: 600; margin-bottom: 12px;">Как влиться в рынок</h3>
+          <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 14px;">
+            Начни двигаться в смежных сферах, где порога входа нет как такового: <strong>менеджер, контенщик, дизайнер или монтажёр</strong>. Времена спама в духе «Ку бро, закупщик нужен?» уже прошли — человеку без отзывов и репутации никто не доверит свои деньги.
+          </p>
+          <div class="mini-visual">
+            Ответственная работа (например, продажа рекламы) → доверие и тестовый закуп → первый кейс → рекомендации и <strong style="color:#fff;">сарафанное радио</strong>.
+          </div>
+        </div>
+
+        <div class="card reveal delay-1">
+          <span class="badge green" style="margin-bottom: 14px;">Крупные бюджеты</span>
+          <h3 style="font-size: 19px; font-weight: 600; margin-bottom: 12px;">Как выйти на крупных клиентов?</h3>
+          <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 14px;">
+            <strong>Никак — они сами на тебя выйдут.</strong> Люди с серьёзными бюджетами не будут открывать спам в личке или читать блог: они обратятся к знакомым за проверенным человеком.
+          </p>
+          <div class="mini-visual">
+            Главная цель — делать результат так, чтобы знакомые рекомендовали именно тебя.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3.2 Фишки экономии + Лучшая таблица -->
+    <section class="subsec" id="p-3-2">
+      <div class="section-head reveal">
+        <span class="section-tag">Подпункт 3.2 · Практические приёмы</span>
+        <h2>Фишки, на которых сэкономлены крупные бюджеты</h2>
+        <p>Два проверенных приёма из практики + лучшая рабочая таблица для ведения закупов.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card pay-card reveal">
+          <div>
+            <div class="pay-head">
+              <span class="badge green">Фишка 01</span>
+              <span class="badge mono-bright">−15% сразу</span>
+            </div>
+            <h3>Брать % за закрытие места</h3>
+            <p>
+              Условно ставишь в описание канала линк своей основы, а с твинка идёшь закупать в роли «закупщика»: кидаешь по биржам, что закупаешь, пишешь админам в ЛС и говоришь, что возьмёшь <strong>15% за закрытие места</strong>.
+            </p>
+          </div>
+          <div class="formula-box">
+            <span class="muted">Пример расчёта</span>
+            Реклама 1 000 ₽ − твои 15% (150 ₽) = <strong style="color: var(--green);">850 ₽</strong><br />
+            <span style="color: var(--text-secondary); font-size: 11.5px;">Та же самая реклама, но дешевле на 15%</span>
+          </div>
+        </div>
+
+        <div class="card pay-card reveal delay-1">
+          <div>
+            <div class="pay-head">
+              <span class="badge amber">Фишка 02</span>
+              <span class="badge mono-bright">600–650 CPM</span>
+            </div>
+            <h3>Торги и скупка горящих мест</h3>
+            <p>
+              Места в МЦА очень часто плохо кроются — торгуйся без раздумий. Гари можно скупать по <strong>600–650 CPM</strong> (зависит от твоей наглости), а места, которые кидают в ЛС, смело сбрасывай на <strong>100–200 CPM</strong>. Админ предложил 900 CPM → отвечай «могу дать максимум 700 CPM», когда будет гореть — согласится.
+            </p>
+          </div>
+          <div class="formula-box" style="border-color: rgba(251, 191, 36, 0.25);">
+            <span class="muted" style="color: var(--amber);">Важное предупреждение</span>
+            Не увлекайся: админы могут запомнить и так же сбивать твои прайсы.
+          </div>
+        </div>
+      </div>
+
+      <!-- Лучшая таблица для закупа -->
+      <div class="card cta-banner reveal">
+        <div>
+          <span class="badge green" style="margin-bottom: 10px;">Рекомендованный инструмент</span>
+          <h3 style="font-size: 20px; font-weight: 600; margin-bottom: 6px;">Лучшая таблица для закупа</h3>
+          <p style="font-size: 14px; color: var(--text-secondary);">
+            Готовая продвинутая Google Таблица для системного контроля всех размещений, охватов и цены подписчика.
+          </p>
+        </div>
+        <a href="https://docs.google.com/spreadsheets/d/1f_y-JU8RdQfUzd6M4Rs-tezh3J8zEU0zIH3itmxIyZw/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <span>Открыть лучшую таблицу ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3.3 Стоп-правила -->
+    <section class="subsec" id="p-3-3">
+      <div class="section-head reveal">
+        <span class="section-tag">Подпункт 3.3 · Стоп-правила</span>
+        <h2>Две ошибки, которые сливают бюджет и время</h2>
+        <p>Жёсткие ограничения, которые экономят деньги клиента и нервы закупщика.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card reveal">
+          <div class="pay-head" style="margin-bottom: 14px;">
+            <span class="badge red">Стоп-правило 01</span>
+            <span class="badge">Интервал 1–2 недели</span>
+          </div>
+          <h3 style="font-size: 19px; font-weight: 600; margin-bottom: 10px;">Не закупай в тех же каналах</h3>
+          <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 14px;">
+            Купил рекламу, а через 2 дня админ предлагает взять ещё раз? <strong>Не делай этого.</strong> В 90% случаев на тот же пост никто больше не перейдёт — все, кто хотел, уже перешли.
+          </p>
+          <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 14px;">
+            Нормальный интервал — <strong>1–2 недели</strong>, и то при одном условии: за это время канал привлёк новых подписчиков. Роста не было — спокойно отказываемся.
+          </p>
+          <div class="note-banner danger" style="margin-top: 0;">
+            <span><strong>Повторно можно только если:</strong> у тебя другой рекламный пост <strong>или</strong> ты закупаешь под другой канал. В остальных случаях — это слив бюджета.</span>
+          </div>
+        </div>
+
+        <div class="card reveal delay-1">
+          <div class="pay-head" style="margin-bottom: 14px;">
+            <span class="badge red">Стоп-правило 02</span>
+            <span class="badge">В 60% случаев</span>
+          </div>
+          <h3 style="font-size: 19px; font-weight: 600; margin-bottom: 10px;">Не работай с менеджерами</h3>
+          <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 10px;">
+            Если ты менеджер — прости. Закупщики не любят «манагов», потому что появляется слишком много лишних действий и задержек, особенно если владелец канала не в сети:
+          </p>
+
+          <div class="chain-row">
+            <span class="chain-box">Закупщик</span>
+            <span class="chain-arrow">→</span>
+            <span class="chain-box">Менеджер</span>
+            <span class="chain-arrow">→</span>
+            <span class="chain-box">Владелец</span>
+            <span class="chain-arrow">→</span>
+            <span class="chain-box">Проверка слота</span>
+            <span class="chain-arrow">→</span>
+            <span class="chain-box bad">Ожидание часами / тишина</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Мошенник-манаг, СКАМ и Итог -->
+      <div class="cards-3" style="margin-top: 18px;">
+        <div class="card pay-card reveal">
+          <div>
+            <div class="pay-head">
+              <span class="badge amber">Схема наценки</span>
+              <span class="badge">Переплата</span>
+            </div>
+            <h3>Мошенник-манаг</h3>
+            <p>
+              Манаги тоже люди, им нужно зарабатывать, но часто встречается такая схема: реклама стоит <strong>500 ₽</strong>, а манаг продаёт её тебе за <strong>700 ₽</strong>.
+            </p>
+          </div>
+          <div class="formula-box">
+            <span class="muted">Куда уходят деньги</span>
+            500 ₽ → владельцу<br />
+            200 ₽ → манагу в карман<br />
+            +15% → владелец платит манагу сверху<br />
+            <span style="color: var(--red); font-size: 11.5px; display:block; margin-top:6px;">Итог: ты переплатил, заработал только манаг</span>
+          </div>
+        </div>
+
+        <div class="card pay-card reveal delay-1">
+          <div>
+            <div class="pay-head">
+              <span class="badge red">СКАМ</span>
+              <span class="badge">Потеря бюджета</span>
+            </div>
+            <h3>Фейковый менеджер</h3>
+            <p>
+              Очень частая история: человек прикидывается менеджером канала. Ты написал, договорились, оплатил рекламу. Проходит время — рекламы нет. Пишешь манагу — статус «давно не был». Пишешь владельцу — а он вообще не знает этого человека.
+            </p>
+          </div>
+          <div class="formula-box" style="border-color: rgba(248,113,113,0.28); color: #fecaca;">
+            Деньги потеряны без возврата. Всегда сверяй контакты в описании канала.
+          </div>
+        </div>
+
+        <div class="card pay-card reveal delay-2">
+          <div>
+            <div class="pay-head">
+              <span class="badge green">Итог</span>
+              <span class="badge mono-bright">Напрямую</span>
+            </div>
+            <h3>Работай через владельца</h3>
+            <p style="margin-bottom: 6px;">Практически всегда выходи напрямую на владельца канала:</p>
+            <ul class="compare-list" style="margin-top: 6px;">
+              <li><span class="sym plus">+</span> Выбить скидку</li>
+              <li><span class="sym plus">+</span> Договориться о продлении ленты</li>
+              <li><span class="sym plus">+</span> Решить вопросы быстрее</li>
+              <li><span class="sym plus">+</span> Минимизировать риски</li>
+            </ul>
+          </div>
+          <div class="mini-visual">Менеджеры — не всегда зло, но в большинстве случаев проще, выгоднее и безопаснее напрямую.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ГЛАВА 04 · КРЕАТИВЫ И РАБОЧИЕ БОТЫ
+         ============================================================ -->
+    <div class="chapter-banner" id="chapter-4">
+      <div class="chapter-divider"></div>
+      <div class="chapter-badge reveal">
+        <span class="pill">ГЛАВА 04</span>
+        <span>Конвертящие посты и автоматизация</span>
+      </div>
+      <h2 class="chapter-title reveal delay-1">Креативы<br />и рабочие боты</h2>
+      <p class="chapter-sub reveal delay-2">
+        Три проверенные структуры рекламных постов, пошаговый гайд по написанию сильного крео и подборка рабочих ботов для Telegram и MAX.
+      </p>
+      <div class="chapter-toc reveal delay-2">
+        <a href="#p-4-1" class="toc-chip"><span class="num">4.1</span> Структуры креатива</a>
+        <a href="#p-4-2" class="toc-chip"><span class="num">4.2</span> Гайд на крео</a>
+        <a href="#p-4-3" class="toc-chip"><span class="num">4.3</span> Боты для Telegram и MAX</a>
+      </div>
+    </div>
+
+    <!-- 4.1 Базовые структуры креатива -->
+    <section class="subsec" id="p-4-1">
+      <div class="section-head reveal">
+        <span class="section-tag">Подпункт 4.1 · Формулы текста</span>
+        <h2>Базовые структуры креатива</h2>
+        <p>Три фундаментальных каркаса рекламных постов, которые стабильно работают в Telegram и MAX.</p>
+      </div>
+
+      <div class="cards-3">
+        <!-- 1. AIDA -->
+        <div class="card pay-card reveal">
+          <div>
+            <div class="pay-head">
+              <span class="badge mono-bright">Структура 01</span>
+              <span class="badge blue">Классика</span>
+            </div>
+            <h3>«AIDA»</h3>
+            <div class="formula-box" style="margin-top: 12px; line-height: 1.7; font-family: var(--font-sans); font-size: 13px;">
+              <strong style="color:#fff; display:block; margin-bottom:6px;">ЗАГОЛОВОК</strong>
+              <span style="color:var(--text-secondary); display:block; margin-bottom:10px;">Привлекающий подзаголовок, удар в боли, формулировка проблемы.</span>
+              <strong style="color:#fff; display:block; margin-bottom:4px;">Решение проблемы — подписка на канал:</strong>
+              <span style="color:var(--text-secondary); display:block;">— Цепляющий пункт 1</span>
+              <span style="color:var(--text-secondary); display:block;">— Цепляющий пункт 2</span>
+              <span style="color:var(--text-secondary); display:block; margin-bottom:10px;">— Цепляющий пункт 3</span>
+              <span style="color:var(--green); display:block; font-size:12.5px;">Добивающая фраза с призывом: ссылка либо @канал со вшитой ссылкой.</span>
+            </div>
+          </div>
+
+          <!-- Mini-cartoon: AIDA -->
+          <div class="mini-stage" aria-label="Анимация структуры AIDA">
+            <div class="stage-label">
+              <span>Сцена · AIDA</span>
+              <span class="stage-live">LIVE</span>
+            </div>
+            <div class="aida-scene">
+              <div class="aida-bar head"></div>
+              <div class="aida-bar pain"></div>
+              <div class="aida-bullets">
+                <span class="aida-chip b1">✓ Пункт 1</span>
+                <span class="aida-chip b2">✓ Пункт 2</span>
+                <span class="aida-chip b3">✓ Пункт 3</span>
+              </div>
+              <div class="aida-cta">Подписаться на @канал →</div>
+            </div>
+            <span class="aida-pdp">+1 ПДП</span>
+            <svg class="anim-cursor aida-cursor" viewBox="0 0 24 24" fill="#ffffff"><path d="M5 3l14 9-6 1.8L10 20z"/></svg>
+          </div>
+        </div>
+
+        <!-- 2. 2 варианта -->
+        <div class="card pay-card reveal delay-1">
+          <div>
+            <div class="pay-head">
+              <span class="badge mono-bright">Структура 02</span>
+              <span class="badge amber">Контраст</span>
+            </div>
+            <h3>«2 варианта»</h3>
+            <div class="formula-box" style="margin-top: 12px; line-height: 1.7; font-family: var(--font-sans); font-size: 13px;">
+              <strong style="color:#fff; display:block; margin-bottom:6px;">ЗАГОЛОВОК</strong>
+              <span style="color:var(--text-secondary); display:block; margin-bottom:10px;">Удар в боль и пояснение, что остаётся только 2 варианта решения:</span>
+              <span style="color:var(--red); display:block; margin-bottom:6px;">1. Описание худшего варианта</span>
+              <strong style="color:#fff; display:block; margin-bottom:4px;">2. Лучший вариант с подпиской на канал:</strong>
+              <span style="color:var(--text-secondary); display:block;">— Цепляющий пункт 1</span>
+              <span style="color:var(--text-secondary); display:block;">— Цепляющий пункт 2</span>
+              <span style="color:var(--text-secondary); display:block; margin-bottom:10px;">— Цепляющий пункт 3</span>
+              <span style="color:var(--green); display:block; font-size:12.5px;">Добивающая фраза с призывом: ссылка либо @канал со вшитой ссылкой.</span>
+            </div>
+          </div>
+
+          <!-- Mini-cartoon: 2 Options -->
+          <div class="mini-stage" aria-label="Анимация структуры 2 варианта">
+            <div class="stage-label">
+              <span>Сцена · Выбор</span>
+              <span class="stage-live">LIVE</span>
+            </div>
+            <div class="opt-grid">
+              <div class="opt-box bad">
+                <div style="color:var(--red); font-weight:700; margin-bottom:4px;">✕ ВАРИАНТ 1</div>
+                <div style="color:var(--text-secondary);">Оставить всё как есть</div>
+              </div>
+              <div class="opt-box good">
+                <div style="color:var(--green); font-weight:700; margin-bottom:4px;">✓ ВАРИАНТ 2</div>
+                <div style="color:#fff;">Подписка на @канал</div>
+              </div>
+            </div>
+            <span class="aida-pdp" style="animation-delay: -0.2s;">+1 ПДП</span>
+            <svg class="anim-cursor opt-cursor" viewBox="0 0 24 24" fill="#ffffff"><path d="M5 3l14 9-6 1.8L10 20z"/></svg>
+          </div>
+        </div>
+
+        <!-- 3. 3 шага -->
+        <div class="card pay-card reveal delay-2">
+          <div>
+            <div class="pay-head">
+              <span class="badge mono-bright">Структура 03</span>
+              <span class="badge green">Гайд</span>
+            </div>
+            <h3>«3 шага»</h3>
+            <div class="formula-box" style="margin-top: 12px; line-height: 1.7; font-family: var(--font-sans); font-size: 13px;">
+              <strong style="color:#fff; display:block; margin-bottom:8px;">ЗАГОЛОВОК (Как стать машиной, гайд на тело мечты)</strong>
+              <strong style="color:#e5e7eb; display:block;">ШАГ 1: Заголовок пункта</strong>
+              <span style="color:var(--text-secondary); display:block;">— Пункт 1 (гиперссылкой)</span>
+              <span style="color:var(--text-secondary); display:block; margin-bottom:8px;">— Пункт 2 (гиперссылкой)</span>
+              <strong style="color:#e5e7eb; display:block;">ШАГ 2: Заголовок пункта</strong>
+              <span style="color:var(--text-secondary); display:block;">— Пункт 1 (гиперссылкой)</span>
+              <span style="color:var(--text-secondary); display:block; margin-bottom:8px;">— Пункт 2 (гиперссылкой)</span>
+              <strong style="color:#fff; display:block; margin-bottom:6px;">ШАГ 3: Подписка на канал.</strong>
+              <span style="color:var(--green); display:block; font-size:12.5px;">Добивающая фраза с призывом: ссылка либо @канал со вшитой ссылкой.</span>
+            </div>
+          </div>
+
+          <!-- Mini-cartoon: 3 Steps -->
+          <div class="mini-stage" aria-label="Анимация структуры 3 шага">
+            <div class="stage-label">
+              <span>Сцена · 3 шага</span>
+              <span class="stage-live">LIVE</span>
+            </div>
+            <div class="steps3-list">
+              <div class="s3-row r1"><span>ШАГ 1 · База</span><span style="color:var(--blue); text-decoration:underline;">ссылка ↗</span></div>
+              <div class="s3-row r2"><span>ШАГ 2 · Практика</span><span style="color:var(--blue); text-decoration:underline;">ссылка ↗</span></div>
+              <div class="s3-row r3"><span>ШАГ 3 · Подписка</span><span>+1 ПДП ✓</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4.2 Гайд на крео -->
+    <section class="subsec" id="p-4-2">
+      <div class="section-head reveal">
+        <span class="section-tag">Подпункт 4.2 · Создание сильного поста</span>
+        <h2>Гайд на крео</h2>
+        <p>
+          Перед тем как написать годный креатив в определённой тематике, изучи <strong>сотку свежих креативов</strong> в этой нише. Основное оружие креативщика — <strong>насмотренность</strong>: если тейки и заголовки уже переварены другими, аудитория от них устала и пост не сконвертит.
+        </p>
+      </div>
+
+      <div class="phone-movie-wrap">
+        <!-- Animated Mini-Movie Phone Preview -->
+        <div class="phone-frame reveal">
+          <div>
+            <div class="phone-notch"></div>
+            <div class="stage-label" style="margin-bottom: 12px;">
+              <span>Мини-мультик · Сборка поста</span>
+              <span class="stage-live" id="movieStepTag">ШАГ 01</span>
+            </div>
+
+            <div class="phone-post" id="phonePost">
+              <div class="pm-block shown active-beat" data-beat="0">
+                <strong style="color:#fff; font-size:13.5px;">⚡ Почему 90% сливают первый бюджет?</strong>
+                <div style="font-family:var(--font-mono); font-size:10px; color:var(--text-muted); margin-top:2px;">Стоп-скролл заголовок</div>
+              </div>
+
+              <div class="pm-block" data-beat="1">
+                <span style="color:#fca5a5;">Покупаешь рекламу наугад, а подписчик выходит в 2 раза дороже рынка...</span>
+              </div>
+
+              <div class="pm-block" data-beat="2">
+                <span style="color:#e5e7eb;"><strong>Решение:</strong> авторский канал с реальными разборами и таблицами.</span>
+              </div>
+
+              <div class="pm-block" data-beat="3">
+                <span style="color:var(--text-secondary); display:block;">— Как сбивать 20% цены за 2 сообщения</span>
+                <span style="color:var(--text-secondary); display:block;">— Секретные связки в смежных темах</span>
+                <span style="color:var(--text-secondary); display:block;">— Готовые боты и шаблоны учёта</span>
+              </div>
+
+              <div class="pm-block cta-beat" data-beat="4" style="text-align:center; font-family:var(--font-mono); font-size:11.5px;">
+                Залетай, пока открыт вход → @channel
+              </div>
+            </div>
+          </div>
+
+          <div class="phone-controls">
+            <div class="beat-dots" id="beatDots">
+              <button class="beat-dot active" data-beat="0" aria-label="Шаг 1"></button>
+              <button class="beat-dot" data-beat="1" aria-label="Шаг 2"></button>
+              <button class="beat-dot" data-beat="2" aria-label="Шаг 3"></button>
+              <button class="beat-dot" data-beat="3" aria-label="Шаг 4"></button>
+              <button class="beat-dot" data-beat="4" aria-label="Шаг 5"></button>
+            </div>
+            <span style="font-family:var(--font-mono); font-size:10.5px; color:var(--text-muted);">Кликай по шагам →</span>
+          </div>
+        </div>
+
+        <!-- 5 Interactive Steps -->
+        <div class="card reveal delay-1">
+          <div class="step-list" id="creoStepsList">
+            <div class="step-item creo-step-item active-step" data-beat="0">
+              <div class="step-num">01</div>
+              <div>
+                <div class="step-title">Ищем заголовок</div>
+                <div class="step-desc">
+                  Листай картинки в Pinterest, вспоминай цепкие фразы из жизни или мемы — нужно придумать сильный заголовок либо найти фото креатива, под которое он рождается сам. <strong>Проверка:</strong> кликнул бы сам в ленте? Если да — заголовок рабочий (для МЦА; в других нишах нужно вживаться в роль ЦА).
+                </div>
+              </div>
+            </div>
+
+            <div class="step-item creo-step-item" data-beat="1">
+              <div class="step-num">02</div>
+              <div>
+                <div class="step-title">Накидываем подзаголовок</div>
+                <div class="step-desc">
+                  Развивает тему заголовка и бьёт точно в боли аудитории, показывая читателю, что в его жизни не всё в порядке. Чем чётче попадание в боль ЦА — тем выше конверсия.
+                </div>
+              </div>
+            </div>
+
+            <div class="step-item creo-step-item" data-beat="2">
+              <div class="step-num">03</div>
+              <div>
+                <div class="step-title">Даём решение</div>
+                <div class="step-desc">
+                  Указал на боли — теперь даёшь «волшебную таблетку», то есть канал, который рекламишь. Можно подать как блог эксперта или как приватку — здесь всё на твоё усмотрение.
+                </div>
+              </div>
+            </div>
+
+            <div class="step-item creo-step-item" data-beat="3">
+              <div class="step-num">04</div>
+              <div>
+                <div class="step-title">Пункты (3 спойлера)</div>
+                <div class="step-desc">
+                  Три спойлера того, что ждёт внутри канала и на какие вопросы читатель найдёт ответы. Главное — оригинальность и закрытие самых жгучих болей ЦА.
+                </div>
+              </div>
+            </div>
+
+            <div class="step-item creo-step-item" data-beat="4">
+              <div class="step-num">05</div>
+              <div>
+                <div class="step-title">Добивка</div>
+                <div class="step-desc">
+                  Красивая завершающая фраза и глагол действия: <em>«залетай»</em>, <em>«подпишись»</em> и т. д. <strong>2–3 строчки максимум</strong>. Можно усилить ограничением по времени или количеству мест.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4.3 Боты для работы закупщиком -->
+    <section class="subsec" id="p-4-3">
+      <div class="section-head reveal">
+        <span class="section-tag">Подпункт 4.3 · Рабочий арсенал</span>
+        <h2>Боты для работы закупщиком</h2>
+        <p>Проверенный список ботов для расчёта охватов, рыночных цен, аналитики, автопостинга и закупов в Telegram и MAX.</p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Telegram Bots -->
+        <div class="card reveal">
+          <div class="pay-head" style="margin-bottom: 18px;">
+            <div class="tool-name">
+              <div class="tool-icon">TG</div>
+              <span>Telegram</span>
+            </div>
+            <span class="badge blue">4 бота</span>
+          </div>
+
+          <div class="step-list" style="gap: 10px;">
+            <a href="https://t.me/trustat" target="_blank" rel="noopener noreferrer" class="step-item" style="grid-template-columns: 1fr auto; align-items:center; text-decoration:none; padding: 14px 16px;">
+              <div>
+                <div class="step-title" style="margin-bottom:2px; font-size:14.5px;">@trustat</div>
+                <div class="step-desc" style="font-size:13px;">Бот для расчёта охватов</div>
+              </div>
+              <span class="tool-link">Открыть ↗</span>
+            </a>
+
+            <a href="https://t.me/telehote_bot" target="_blank" rel="noopener noreferrer" class="step-item" style="grid-template-columns: 1fr auto; align-items:center; text-decoration:none; padding: 14px 16px;">
+              <div>
+                <div class="step-title" style="margin-bottom:2px; font-size:14.5px;">@telehote_bot</div>
+                <div class="step-desc" style="font-size:13px;">Бот рыночных цен</div>
+              </div>
+              <span class="tool-link">Открыть ↗</span>
+            </a>
+
+            <a href="https://t.me/rekla" target="_blank" rel="noopener noreferrer" class="step-item" style="grid-template-columns: 1fr auto; align-items:center; text-decoration:none; padding: 14px 16px;">
+              <div>
+                <div class="step-title" style="margin-bottom:2px; font-size:14.5px;">@rekla</div>
+                <div class="step-desc" style="font-size:13px;">Бот для закупа</div>
+              </div>
+              <span class="tool-link">Открыть ↗</span>
+            </a>
+
+            <a href="https://t.me/TGStat_Bot" target="_blank" rel="noopener noreferrer" class="step-item" style="grid-template-columns: 1fr auto; align-items:center; text-decoration:none; padding: 14px 16px;">
+              <div>
+                <div class="step-title" style="margin-bottom:2px; font-size:14.5px;">@TGStat_Bot</div>
+                <div class="step-desc" style="font-size:13px;">Бот для статистики канала</div>
+              </div>
+              <span class="tool-link">Открыть ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- MAX Bots -->
+        <div class="card reveal delay-1">
+          <div class="pay-head" style="margin-bottom: 18px;">
+            <div class="tool-name">
+              <div class="tool-icon">MX</div>
+              <span>MAX</span>
+            </div>
+            <span class="badge mono-bright">4 бота</span>
+          </div>
+
+          <div class="step-list" style="gap: 10px;">
+            <a href="https://max.ru/id773576298352_bot" target="_blank" rel="noopener noreferrer" class="step-item" style="grid-template-columns: 1fr auto; align-items:center; text-decoration:none; padding: 14px 16px;">
+              <div>
+                <div class="step-title" style="margin-bottom:2px; font-size:14.5px;">Аналитика каналов #1</div>
+                <div class="step-desc" style="font-size:12.5px; font-family:var(--font-mono);">max.ru/id773576298352_bot</div>
+              </div>
+              <span class="tool-link">Открыть ↗</span>
+            </a>
+
+            <a href="https://max.ru/id7719611763_2_bot" target="_blank" rel="noopener noreferrer" class="step-item" style="grid-template-columns: 1fr auto; align-items:center; text-decoration:none; padding: 14px 16px;">
+              <div>
+                <div class="step-title" style="margin-bottom:2px; font-size:14.5px;">Аналитика каналов #2</div>
+                <div class="step-desc" style="font-size:12.5px; font-family:var(--font-mono);">max.ru/id7719611763_2_bot</div>
+              </div>
+              <span class="tool-link">Открыть ↗</span>
+            </a>
+
+            <a href="https://max.ru/id745117199046_bot" target="_blank" rel="noopener noreferrer" class="step-item" style="grid-template-columns: 1fr auto; align-items:center; text-decoration:none; padding: 14px 16px;">
+              <div>
+                <div class="step-title" style="margin-bottom:2px; font-size:14.5px;">Автопостинг, статистика и отложка #1</div>
+                <div class="step-desc" style="font-size:12.5px; font-family:var(--font-mono);">max.ru/id745117199046_bot</div>
+              </div>
+              <span class="tool-link">Открыть ↗</span>
+            </a>
+
+            <a href="https://max.ru/postingxbot" target="_blank" rel="noopener noreferrer" class="step-item" style="grid-template-columns: 1fr auto; align-items:center; text-decoration:none; padding: 14px 16px;">
+              <div>
+                <div class="step-title" style="margin-bottom:2px; font-size:14.5px;">Автопостинг, статистика и отложка #2</div>
+                <div class="step-desc" style="font-size:12.5px; font-family:var(--font-mono);">max.ru/postingxbot</div>
+              </div>
+              <span class="tool-link">Открыть ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="brand-dot" style="width:6px; height:6px;"></span>
+        <span>Обучение · Закупщик рекламы в MAX и Telegram (Главы 01–04)</span>
+      </div>
+      <a href="#chapter-1" style="color: var(--text-secondary); text-decoration:none; font-family: var(--font-mono); font-size:12px;">Наверх ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Reading progress bar
+    const progressBar = document.getElementById('progressBar');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+    }, { passive: true });
+
+    // 2. Scroll reveal
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => {
+      if (!el.classList.contains('visible')) io.observe(el);
+    });
+
+    // 3. Active chapter highlight in floating nav
+    const chapters = [
+      { id: 'chapter-1', el: document.getElementById('chapter-1') },
+      { id: 'chapter-2', el: document.getElementById('chapter-2') },
+      { id: 'chapter-3', el: document.getElementById('chapter-3') },
+      { id: 'chapter-4', el: document.getElementById('chapter-4') },
+    ];
+    const navLinks = document.querySelectorAll('.nav a.nav-link');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY + 260;
+      let current = 'chapter-1';
+      for (const ch of chapters) {
+        if (ch.el && ch.el.offsetTop <= y) current = ch.id;
+      }
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+      });
+    }, { passive: true });
+
+    // 4. Cursor spotlight on cards
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
+        card.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
+      });
+    });
+
+    // 5. Interactive CPM Calculator
+    const fmt = (n) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    const reachRange = document.getElementById('reachRange');
+    const cpmRange = document.getElementById('cpmRange');
+    const reachVal = document.getElementById('reachVal');
+    const cpmVal = document.getElementById('cpmVal');
+    const cpmFormula = document.getElementById('cpmFormula');
+    const cpmTotal = document.getElementById('cpmTotal');
+
+    function updateCpm() {
+      const reach = Number(reachRange.value);
+      const cpm = Number(cpmRange.value);
+      reachVal.textContent = fmt(reach);
+      cpmVal.textContent = fmt(cpm) + ' ₽';
+      cpmFormula.textContent = `${fmt(reach)} × ${(cpm / 1000).toFixed(2).replace(/\.?0+$/, '')} (${fmt(cpm)} CPM)`;
+      cpmTotal.textContent = fmt((reach / 1000) * cpm) + ' ₽';
+    }
+    reachRange.addEventListener('input', updateCpm);
+    cpmRange.addEventListener('input', updateCpm);
+    updateCpm();
+
+    // 6. Interactive Negotiation Savings Simulator
+    const budgetRange = document.getElementById('budgetRange');
+    const discountRange = document.getElementById('discountRange');
+    const budgetVal = document.getElementById('budgetVal');
+    const discountVal = document.getElementById('discountVal');
+    const savedAmount = document.getElementById('savedAmount');
+
+    function updateSavings() {
+      const budget = Number(budgetRange.value);
+      const disc = Number(discountRange.value);
+      budgetVal.textContent = fmt(budget) + ' ₽';
+      discountVal.textContent = disc + '%';
+      savedAmount.textContent = fmt(budget * (disc / 100)) + ' ₽';
+    }
+    budgetRange.addEventListener('input', updateSavings);
+    discountRange.addEventListener('input', updateSavings);
+    updateSavings();
+
+    // 7. Interactive 5-beat Creo Mini-Movie in 4.2
+    const movieBlocks = document.querySelectorAll('#phonePost .pm-block');
+    const movieDots = document.querySelectorAll('#beatDots .beat-dot');
+    const creoSteps = document.querySelectorAll('#creoStepsList .creo-step-item');
+    const movieStepTag = document.getElementById('movieStepTag');
+    let currentBeat = 0;
+
+    function setMovieBeat(idx) {
+      currentBeat = idx;
+      if (movieStepTag) movieStepTag.textContent = 'ШАГ 0' + (idx + 1);
+      movieBlocks.forEach((b, i) => {
+        b.classList.toggle('shown', i <= idx);
+        b.classList.toggle('active-beat', i === idx);
+      });
+      movieDots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      creoSteps.forEach((s, i) => s.classList.toggle('active-step', i === idx));
+    }
+
+    let movieTimer = setInterval(() => {
+      setMovieBeat((currentBeat + 1) % 5);
+    }, 2600);
+
+    function selectBeatManually(idx) {
+      clearInterval(movieTimer);
+      setMovieBeat(idx);
+      movieTimer = setInterval(() => {
+        setMovieBeat((currentBeat + 1) % 5);
+      }, 3200);
+    }
+
+    movieDots.forEach((d, i) => d.addEventListener('click', () => selectBeatManually(i)));
+    creoSteps.forEach((s, i) => s.addEventListener('click', () => selectBeatManually(i)));
+    setMovieBeat(0);
+  </script>
+</body>
+</html>
